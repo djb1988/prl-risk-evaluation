@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "thresholds": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "required": [
+        "max_non_cash_weight"
+      ],
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^-?(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,8})?$"
+      }
+    }
+  },
+  "required": [
+    "policy_id",
+    "policy_version",
+    "scope",
+    "thresholds"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Caller policy data1.0",
+  "description": "Recorded policy data; thresholds are not executed. Runtime checks cap range and equality with risk input/output."
+}

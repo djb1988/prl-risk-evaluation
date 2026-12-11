@@ -1,0 +1,15 @@
+{
+  "dollar_input_cases": 12,
+  "model_cases": 47,
+  "node_version": "v24.22.3",
+  "projection": "Actual local parity verdict and source hashes; paths relabeled for technical evaluation.",
+  "schema_version": 1,
+  "scope": "Exact equality of full Python and JavaScript cash schedules, totals, fractions, break-even renewal logic, negative/zero results and boundaries for explicit hypothetical inputs; no quoted prices or economic forecasts.",
+  "source_sha256": {
+    "PRL-HQ/ceo/zero_idle_company_builder.py": "4bf0e9aa2835aa5352323d6c2e230cfb33d8d7197bd7ae72de86482a22f3aff5",
+    "PRL-HQ/tools/verify_roi_portal.cjs": "ff2868d7267e70604a97708d7497ab112ff4f1f1746dd4602f9314aafc82fc0e",
+    "docs/evidence/roi-browser-cases.json": "1b18eb96a06c916b53f07a2e567f5cc45c75b5a5bd9c6d7412d552a869558289",
+    "docs/roi-engine.js": "8ea7372c51e26a9c6e4a6b2c20c02da528d0e7aa574d3ad6b2901d46278c3c97"
+  },
+  "status": "PASS"
+}

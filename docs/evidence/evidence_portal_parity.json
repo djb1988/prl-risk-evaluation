@@ -1,0 +1,246 @@
+{
+  "cases": [
+    {
+      "kind": "generation",
+      "label": "full_v3_sample_original_bytes",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "request_whitespace_changes_raw_not_semantic_binding",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "response_lexical_reformat",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "unicode_codepoint_keys_and_distinct_scalar_strings",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "unicode_escapes_False",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "unicode_escapes_True",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "identifier_and_calendar_lower_boundary",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "exact_64_policy_thresholds",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "actual_risk_v3_cli_cap_0.25",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "actual_risk_v3_cli_cap_0",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "actual_risk_v3_cli_cap_1",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "missing_actor",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "bad_timestamp",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "unsupported_schema",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "duplicate_policy_key",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "fractional_policy_token",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "exponent_policy_token",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "negative_zero_policy_token",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "nonfinite_policy_token",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "policy_cap_mismatch",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "lone_unicode_surrogate",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "count_mismatch",
+      "status": "PASS"
+    },
+    {
+      "kind": "generation",
+      "label": "boolean_count",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "valid_unanchored",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "valid_canonical_anchor",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "valid_both_anchors",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "anchor_required_but_missing",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "outer_whitespace_canonical_anchor_matches",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "outer_whitespace_raw_anchor_fails",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "attacker_regenerates_all_hashes_unanchored_is_self_consistent",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "attacker_regenerates_all_hashes_original_anchor_rejects",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "outer_rehash_cannot_hide_bad_document_hash",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "raw_policy_byte_changed_without_binding_refresh",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "false_assurance_constant_rejected_even_after_rehash",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "invalid_utf8_receipt",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "duplicate_outer_decoded_key",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "missing_receipt_fields",
+      "status": "PASS"
+    },
+    {
+      "kind": "verification",
+      "label": "fractional_byte_length",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "safe_integer_limits",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "unicode_codepoint_order",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "escaped_duplicate",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "negative_zero",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "exponent",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "oversafe_integer",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "bad_utf8",
+      "status": "PASS"
+    },
+    {
+      "kind": "parsing",
+      "label": "lone_surrogate",
+      "status": "PASS"
+    }
+  ],
+  "node_version": "v24.22.3",
+  "projection": "Actual local parity verdict and source hashes; paths relabeled for technical evaluation.",
+  "schema_version": 1,
+  "scope": "Python fixture/browser JavaScript differential verification. Valid generated receipt bytes and digests match exactly. Verification verdict, anchors and hashes match; human-readable rejection wording is not asserted identical. Invalid input must be rejected. This does not establish authenticity or legal suitability.",
+  "source_sha256": {
+    "PRL-HQ/tools/verify_evidence_portal.cjs": "b73e9b3ad233d8dd45b3e328d9355a405b48b655da112a32b07e2cfd92e1a989",
+    "docs/evidence/evidence-browser-cases.json": "e659490ae28a25383a5cc80df4c5da0a10f8729f18411d159f987d8e2e508985",
+    "docs/receipt-engine.js": "8e4f3987b5f3f73b9aa4a183004f4cd85e17f54f90c178c963aff590453426f4",
+    "docs/receipt-worker.js": "7311ef6491d6881ee8d33c8194058b4b221b9928d6f7ed36b041edb54ae6fb62"
+  },
+  "status": "PASS",
+  "total_cases": 46
+}

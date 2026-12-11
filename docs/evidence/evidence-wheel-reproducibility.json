@@ -1,0 +1,54 @@
+{
+  "build_manifest_sha256": "cb6df604b37950d8a673697afdd9d8533aa2c6ebeeee7c65875edb10a3394cc9",
+  "current_input_recipe_and_manifest_hashes_recomputed": true,
+  "projection": "Actual two-build measurements/digests; local paths and stdout omitted.",
+  "runs": [
+    {
+      "build_manifest_sha256": "cb6df604b37950d8a673697afdd9d8533aa2c6ebeeee7c65875edb10a3394cc9",
+      "build_tools": {
+        "pip": "26.2.2",
+        "setuptools": "84.2.1",
+        "wheel": "0.48.0"
+      },
+      "completed_at_utc": "2026-12-11T01:54:16.942657+00:00",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T01:54:15.760124+00:00",
+      "wheel_sha256": "e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1",
+      "zip_entry_timestamps": [
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "build_manifest_sha256": "cb6df604b37950d8a673697afdd9d8533aa2c6ebeeee7c65875edb10a3394cc9",
+      "build_tools": {
+        "pip": "26.2.2",
+        "setuptools": "84.2.1",
+        "wheel": "0.48.0"
+      },
+      "completed_at_utc": "2026-12-11T01:54:20.099137+00:00",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T01:54:19.045328+00:00",
+      "wheel_sha256": "e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1",
+      "zip_entry_timestamps": [
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "scope": "Identical fresh offline wheel bytes and verified current build manifests from distinct directories and observed wall-clock times.",
+  "status": "PASS",
+  "wheel_sha256": "e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1"
+}

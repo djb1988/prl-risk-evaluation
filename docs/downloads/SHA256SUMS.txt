@@ -1,1 +1,2 @@
 b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4  prl_risk_component-0.3.0-py3-none-any.whl
+e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1  prl_fiduciary_evidence-0.1.0-py3-none-any.whl

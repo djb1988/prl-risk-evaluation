@@ -1,0 +1,51 @@
+{
+  "build_input_sha256": {
+    "prl_fiduciary_evidence/__init__.py": "6948409e16e2acded80366a47abb30a1cf2aaa05979a6c81601fcd4c7a6178ac",
+    "prl_fiduciary_evidence/__main__.py": "65445bc56e30fbc7a11714fdb092c5f1634bd2b0800a53fed948a5aa9bd2291f",
+    "prl_fiduciary_evidence/receipt.py": "08f213cdf91c1a680df032356df3413085ea9c1658b5d8733d69caa4c50ca1cf",
+    "pyproject.toml": "4b7d37dfc1a5eb66f2b7d729b59fcdadba0fd7e55c190509e9738f5441d030fb"
+  },
+  "build_manifest": {
+    "build_input_sha256": {
+      "prl_fiduciary_evidence/__init__.py": "6948409e16e2acded80366a47abb30a1cf2aaa05979a6c81601fcd4c7a6178ac",
+      "prl_fiduciary_evidence/__main__.py": "65445bc56e30fbc7a11714fdb092c5f1634bd2b0800a53fed948a5aa9bd2291f",
+      "prl_fiduciary_evidence/receipt.py": "08f213cdf91c1a680df032356df3413085ea9c1658b5d8733d69caa4c50ca1cf",
+      "pyproject.toml": "4b7d37dfc1a5eb66f2b7d729b59fcdadba0fd7e55c190509e9738f5441d030fb"
+    },
+    "build_recipe_sha256": "40bd23413e1cb8e777659a0893b121f85a6e583705026a325c9e90bdd58c4424",
+    "build_tools": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "python_version": "3.12.16",
+    "pythonhashseed": "0",
+    "schema_version": 1,
+    "source_date_epoch": 315532800
+  },
+  "build_manifest_sha256": "cb6df604b37950d8a673697afdd9d8533aa2c6ebeeee7c65875edb10a3394cc9",
+  "build_policy": "isolated pip config; no cache/index/dependencies/build isolation; verified disposable source tree",
+  "build_recipe_sha256": "40bd23413e1cb8e777659a0893b121f85a6e583705026a325c9e90bdd58c4424",
+  "build_tools": {
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "package_version": "0.1.0",
+  "projection": "Actual build fields, excluding local absolute paths and tool chatter.",
+  "python_version": "3.12.16",
+  "pythonhashseed": "0",
+  "reproducibility_scope": "Identical source, Python and build-tool versions; fixed ZIP timestamp and Python hash seed.",
+  "runtime_requires_dist": [],
+  "source_date_epoch": 315532800,
+  "source_receipt_sha256": "01c2d35d4c602bef543546efc1c7f861251db900b1b8c3ebc9f6e98f07ffea9a",
+  "status": "OK",
+  "wheel_bytes": 8227,
+  "wheel_filename": "prl_fiduciary_evidence-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1",
+  "wheel_source_sha256": {
+    "prl_fiduciary_evidence/__init__.py": "6948409e16e2acded80366a47abb30a1cf2aaa05979a6c81601fcd4c7a6178ac",
+    "prl_fiduciary_evidence/__main__.py": "65445bc56e30fbc7a11714fdb092c5f1634bd2b0800a53fed948a5aa9bd2291f",
+    "prl_fiduciary_evidence/receipt.py": "08f213cdf91c1a680df032356df3413085ea9c1658b5d8733d69caa4c50ca1cf"
+  }
+}
