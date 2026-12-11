@@ -1,0 +1,23 @@
+[
+  {
+    "distribution": "prl-risk-component",
+    "filename": "prl_risk_component-0.4.0-py3-none-any.whl",
+    "runtime_requires_dist": [],
+    "sha256": "ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c",
+    "version": "0.4.0"
+  },
+  {
+    "distribution": "prl-treasury-concentration",
+    "filename": "prl_treasury_concentration-0.1.0-py3-none-any.whl",
+    "runtime_requires_dist": [],
+    "sha256": "bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4",
+    "version": "0.1.0"
+  },
+  {
+    "distribution": "prl-fiduciary-evidence",
+    "filename": "prl_fiduciary_evidence-0.2.0-py3-none-any.whl",
+    "runtime_requires_dist": [],
+    "sha256": "5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8",
+    "version": "0.2.0"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "component_version": {
+      "const": "0.2.0"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "MATCHES_CALLER_ANCHOR",
+        "VERIFICATION_FAILED"
+      ]
+    },
+    "computed_bundle_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "assurance": {
+      "const": "INTEGRITY_ONLY_CALLER_ANCHOR_NOT_AUTHENTICATION"
+    }
+  },
+  "required": [
+    "schema_version",
+    "component_version",
+    "valid",
+    "status",
+    "computed_bundle_sha256",
+    "errors",
+    "assurance"
+  ]
+}

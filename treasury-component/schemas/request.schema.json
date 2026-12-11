@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "base_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "fx_as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "max_fx_age_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 604800
+    },
+    "fx_rates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?!0(?:\\.0{1,8})?$)(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,8})?$"
+      },
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[A-Z]{3}$"
+      }
+    },
+    "exposures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exposure_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+          },
+          "account_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+          },
+          "counterparty_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+          },
+          "group_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(?!0(?:\\.0{1,8})?$)(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,8})?$"
+          },
+          "instrument_type": {
+            "enum": [
+              "deposit",
+              "money_market_fund",
+              "treasury_security",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "exposure_id",
+          "account_id",
+          "counterparty_id",
+          "group_id",
+          "currency",
+          "amount",
+          "instrument_type"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "counterparty_limits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_weight": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:0(?:\\.[0-9]{1,8})?|1(?:\\.0{1,8})?)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,8})?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "max_weight",
+          "max_value"
+        ],
+        "not": {
+          "properties": {
+            "max_weight": {
+              "type": "null"
+            },
+            "max_value": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1000,
+      "propertyNames": {
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+      }
+    },
+    "group_limits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_weight": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:0(?:\\.[0-9]{1,8})?|1(?:\\.0{1,8})?)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:0|[1-9][0-9]{0,17})(?:\\.[0-9]{1,8})?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "max_weight",
+          "max_value"
+        ],
+        "not": {
+          "properties": {
+            "max_weight": {
+              "type": "null"
+            },
+            "max_value": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1000,
+      "propertyNames": {
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "as_of",
+    "base_currency",
+    "fx_as_of",
+    "max_fx_age_seconds",
+    "fx_rates",
+    "exposures",
+    "counterparty_limits",
+    "group_limits"
+  ]
+}

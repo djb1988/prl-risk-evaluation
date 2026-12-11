@@ -1,0 +1,51 @@
+{
+  "build": {
+    "build_input_sha256": {
+      "prl_fiduciary_evidence/__init__.py": "1c81e740f208712e0c21f0c2e52c50b5ae5ee9a834b855eee62c656157398805",
+      "prl_fiduciary_evidence/__main__.py": "65445bc56e30fbc7a11714fdb092c5f1634bd2b0800a53fed948a5aa9bd2291f",
+      "prl_fiduciary_evidence/batch.py": "5618859fbf10aab46f41ea27af75e0dd9f02fbac77d9be82c53155d577fef1b3",
+      "prl_fiduciary_evidence/receipt.py": "08f213cdf91c1a680df032356df3413085ea9c1658b5d8733d69caa4c50ca1cf",
+      "pyproject.toml": "e2902e82f4cc48367974f5950b0666751f900006c52c95736a4e9639f317ba54"
+    },
+    "build_recipe_sha256": "40bd23413e1cb8e777659a0893b121f85a6e583705026a325c9e90bdd58c4424",
+    "build_tools": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "package_version": "0.2.0",
+    "python_version": "3.12.16",
+    "pythonhashseed": "0",
+    "reproducibility_scope": "Identical source, Python and build-tool versions; fixed ZIP timestamp and Python hash seed.",
+    "runtime_requires_dist": [],
+    "source_date_epoch": 315532800,
+    "wheel_bytes": 12728,
+    "wheel_sha256": "5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8"
+  },
+  "component": "prl_fiduciary_evidence",
+  "distribution_version": "0.2.0",
+  "installed_acceptance": {
+    "module_resolved_inside_clean_venv": true,
+    "runtime_requires_dist": [],
+    "source_checkout_not_imported": true,
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "expected_failures": [],
+      "failures": [],
+      "seconds": 2.2822687209991273,
+      "skips": [],
+      "stderr": "",
+      "stdout": "",
+      "subtests": 258,
+      "tests_run": 71,
+      "unexpected_successes": []
+    },
+    "version": "0.2.0",
+    "wheel_sha256": "5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8"
+  },
+  "schema_version": 1,
+  "scope": "Actual reproducible builds and installed-wheel synthetic tests. Local paths and install chatter omitted. No independent financial validation or production SLA.",
+  "two_builds_identical": true,
+  "wheel": "../downloads/prl_fiduciary_evidence-0.2.0-py3-none-any.whl"
+}

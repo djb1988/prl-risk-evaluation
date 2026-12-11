@@ -98,7 +98,7 @@ class GenerationTests(unittest.TestCase):
             self.assertEqual(bound["canonical_sha256"], independent_sha(independent_json(json.loads(raw))))
         self.assertEqual(result["payload"]["policy_decision"], "NOT_EVALUATED")
         self.assertEqual(result["payload"]["assurance"], "INTEGRITY_ONLY_UNAUTHENTICATED")
-        self.assertEqual(__version__, "0.1.0")
+        self.assertEqual(__version__, "0.2.0")
 
     def test_deterministic_record_and_committed_example(self):
         first = canonical_json_bytes(generate_suitability_receipt(sample()))

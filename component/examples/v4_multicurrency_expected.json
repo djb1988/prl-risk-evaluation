@@ -1,0 +1,214 @@
+{
+  "result": {
+    "arithmetic": "exact_decimal_input_rational_output",
+    "as_of": "2026-12-10T12:00:00Z",
+    "base_currency": "USD",
+    "component_version": "0.4.0",
+    "fx_age_seconds": 60,
+    "fx_as_of": "2026-12-10T11:59:00Z",
+    "fx_quote_convention": "base_currency_units_per_one_source_currency_unit",
+    "fx_rates": {
+      "EUR": "6/5",
+      "GBP": "3/2",
+      "USD": "1"
+    },
+    "household": {
+      "account_count": 2,
+      "accounts": [
+        {
+          "account_id": "A_US",
+          "market_value_base": "140",
+          "position_count": 2
+        },
+        {
+          "account_id": "B_EU",
+          "market_value_base": "183",
+          "position_count": 2
+        }
+      ],
+      "asset_class_exposures": [
+        {
+          "asset_class": "bond",
+          "breached": true,
+          "excess_value_at_constant_total": "52/5",
+          "limit_evaluated": true,
+          "market_value_base": "75",
+          "max_weight": "1/5",
+          "weight": "75/323"
+        },
+        {
+          "asset_class": "cash",
+          "breached": false,
+          "excess_value_at_constant_total": "0",
+          "limit_evaluated": true,
+          "market_value_base": "40",
+          "max_weight": "3/10",
+          "weight": "40/323"
+        },
+        {
+          "asset_class": "equity",
+          "breached": true,
+          "excess_value_at_constant_total": "71/5",
+          "limit_evaluated": true,
+          "market_value_base": "208",
+          "max_weight": "3/5",
+          "weight": "208/323"
+        }
+      ],
+      "cash_value_base": "40",
+      "concentration": {
+        "cash_method": "all_cash_tickers_one_bucket",
+        "effective_positions": "104329/50489",
+        "hhi": "50489/104329"
+      },
+      "currency_exposures": [
+        {
+          "currency": "EUR",
+          "market_value_base": "108",
+          "weight": "108/323"
+        },
+        {
+          "currency": "GBP",
+          "market_value_base": "75",
+          "weight": "75/323"
+        },
+        {
+          "currency": "USD",
+          "market_value_base": "140",
+          "weight": "140/323"
+        }
+      ],
+      "position_count": 4,
+      "positions": [
+        {
+          "account_id": "A_US",
+          "asset_class": "cash",
+          "currency": "USD",
+          "fx_to_base": "1",
+          "market_value_base": "40",
+          "market_value_local": "40",
+          "position_id": "US_CASH",
+          "sector": "CASH",
+          "ticker": "USD_CASH"
+        },
+        {
+          "account_id": "A_US",
+          "asset_class": "equity",
+          "currency": "USD",
+          "fx_to_base": "1",
+          "market_value_base": "100",
+          "market_value_local": "100",
+          "position_id": "US_EQ",
+          "sector": "TECH",
+          "ticker": "ALPHA"
+        },
+        {
+          "account_id": "B_EU",
+          "asset_class": "equity",
+          "currency": "EUR",
+          "fx_to_base": "6/5",
+          "market_value_base": "108",
+          "market_value_local": "90",
+          "position_id": "EU_EQ",
+          "sector": "TECH",
+          "ticker": "ALPHA"
+        },
+        {
+          "account_id": "B_EU",
+          "asset_class": "bond",
+          "currency": "GBP",
+          "fx_to_base": "3/2",
+          "market_value_base": "75",
+          "market_value_local": "50",
+          "position_id": "UK_BOND",
+          "sector": "INDUSTRIAL",
+          "ticker": "BETA"
+        }
+      ],
+      "sector_exposures": [
+        {
+          "breached": null,
+          "excess_value_at_constant_total": null,
+          "limit_evaluated": false,
+          "market_value_base": "40",
+          "max_weight": null,
+          "sector": "CASH",
+          "weight": "40/323"
+        },
+        {
+          "breached": true,
+          "excess_value_at_constant_total": "52/5",
+          "limit_evaluated": true,
+          "market_value_base": "75",
+          "max_weight": "1/5",
+          "sector": "INDUSTRIAL",
+          "weight": "75/323"
+        },
+        {
+          "breached": true,
+          "excess_value_at_constant_total": "93/2",
+          "limit_evaluated": true,
+          "market_value_base": "208",
+          "max_weight": "1/2",
+          "sector": "TECH",
+          "weight": "208/323"
+        }
+      ],
+      "ticker_exposures": [
+        {
+          "asset_class": "equity",
+          "breached": true,
+          "excess_value_at_constant_total": "394/5",
+          "limit_evaluated": true,
+          "market_value_base": "208",
+          "max_weight": "2/5",
+          "sector": "TECH",
+          "ticker": "ALPHA",
+          "weight": "208/323"
+        },
+        {
+          "asset_class": "bond",
+          "breached": false,
+          "excess_value_at_constant_total": "0",
+          "limit_evaluated": true,
+          "market_value_base": "75",
+          "max_weight": "2/5",
+          "sector": "INDUSTRIAL",
+          "ticker": "BETA",
+          "weight": "75/323"
+        },
+        {
+          "asset_class": "cash",
+          "breached": null,
+          "excess_value_at_constant_total": null,
+          "limit_evaluated": false,
+          "market_value_base": "40",
+          "max_weight": null,
+          "sector": "CASH",
+          "ticker": "USD_CASH",
+          "weight": "40/323"
+        }
+      ],
+      "total_market_value_base": "323"
+    },
+    "limitations": [
+      "Values, ticker identities, sector/class labels, FX rates and timestamps are caller declarations; no market data is fetched or verified.",
+      "Currency identifiers have syntax validation only; no currency registry, FX liquidity or executable conversion is asserted.",
+      "Positive gross position values only; no shorting, leverage, derivative look-through, tax-lot simulation or trade execution in schema4.0.",
+      "Each cap excess assumes unchanged total and reallocation outside that group. Overlapping ticker/sector/class excesses must not be summed.",
+      "No jointly feasible remediation, global optimum, credit quality, tax or regulatory conclusion is supplied.",
+      "Uncapped groups are explicitly identified; no compliance conclusion is made for them."
+    ],
+    "limits": {
+      "any_evaluated_limit_breached": true,
+      "calculation": "max(0, group_value - max_weight * unchanged_household_total)",
+      "scope": "independent_axis_excesses_not_additive_or_a_joint_trade_plan",
+      "uncapped_asset_classes": [],
+      "uncapped_sectors": [
+        "CASH"
+      ]
+    },
+    "schema_version": "4.0"
+  },
+  "status": "OK"
+}

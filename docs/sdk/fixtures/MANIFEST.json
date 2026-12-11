@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "fixtures": [
+    {
+      "path": "fixtures/v4_multicurrency.json",
+      "source_component": "risk_component",
+      "source_example": "v4_multicurrency.json",
+      "sha256": "f1d893f4de197c9b643589d6e87bc48c66c16fb84c5bf8554102e68bc2c57411",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/v4_multicurrency_expected.json",
+      "source_component": "risk_component",
+      "source_example": "v4_multicurrency_expected.json",
+      "sha256": "69916a1639ec71dfd50fb88cae6ac759796aa66ed0ce194355966d12bebff884",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/treasury_limits.json",
+      "source_component": "treasury_concentration",
+      "source_example": "treasury_limits.json",
+      "sha256": "2525e13ea28bae3866bfb7900388fcaa06744af6d95925a013e2d3e48c4d2b73",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/treasury_limits_expected.json",
+      "source_component": "treasury_concentration",
+      "source_example": "treasury_limits_expected.json",
+      "sha256": "5c72cd46086f69490d37a3c52507f6c375aa94eb143ff64bff86071c9ac7c995",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/batch_request.json",
+      "source_component": "fiduciary_evidence",
+      "source_example": "batch_request.json",
+      "sha256": "c78c520c01e35dc19eeaf4b5eb450ac47b09c47c06d12c51936d38dc88c5e967",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/batch_bundle.json",
+      "source_component": "fiduciary_evidence",
+      "source_example": "batch_bundle.json",
+      "sha256": "ca2dee2767d7043288999cefdb5674f5bbc7828c3ceaa7d602177d4839741bce",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/batch_proof.json",
+      "source_component": "fiduciary_evidence",
+      "source_example": "batch_proof.json",
+      "sha256": "ec4d8db919a405d5712b9c1bcb6509b9796211d9aed32c86de0a68c32252c447",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    },
+    {
+      "path": "fixtures/batch_verification.json",
+      "source_component": "fiduciary_evidence",
+      "source_example": "batch_verification.json",
+      "sha256": "602407eb199f66344cf41c084b0f7f542de0f28aaeae3fcf9374a51ca22c4ad3",
+      "data_scope": "Synthetic fixed test fixture; not live data."
+    }
+  ]
+}

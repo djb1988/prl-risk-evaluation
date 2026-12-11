@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "catalog_version": "14.0.1",
+  "catalog_version": "15.1.0",
   "status": "NONBINDING_PUBLISHED_OPTIONS_SUBJECT_TO_WRITTEN_AGREEMENT",
   "currency": "USD",
   "contact": "hello@portfoliorisklabs.com",
@@ -11,7 +11,7 @@
       "minimum_price_cents": 0,
       "maximum_price_cents": 0,
       "period": "14_day_review_target",
-      "scope": "Synthetic local technical review of one or both existing components; no production access or account connection.",
+      "scope": "Synthetic local technical review of one or more selected existing components; no production access or account connection.",
       "deliverables": [
         "Published evaluator, current evaluation wheel, JSON contracts, synthetic examples and a reproducibility checklist.",
         "One customer-owned input/output fixture is scoped for a go/no-go fit decision."
@@ -58,7 +58,7 @@
       "minimum_price_cents": 3000000,
       "maximum_price_cents": 3000000,
       "period": "year",
-      "scope": "Only the two implemented components; treasury and pre-trade concepts are excluded.",
+      "scope": "This bundle covers risk and evidence. Treasury concentration is scoped separately; pre-trade functionality is excluded.",
       "deliverables": [
         "Both existing versioned components: household concentration/gain-comparison engine and input/policy/output integrity envelope.",
         "A shared synthetic integration example with component-specific tests and independently retained digest instructions.",
@@ -74,7 +74,7 @@
       "minimum_price_cents": 750000,
       "maximum_price_cents": 2500000,
       "period": "scoped_project",
-      "scope": "A nonbinding $7,500\u2013$25,000 range; no specific build is accepted or promised by publishing the range.",
+      "scope": "A nonbinding $7,500–$25,000 range; no specific build is accepted or promised by publishing the range.",
       "deliverables": [
         "One written specification, supported-input boundary and explicit excluded cases.",
         "The agreed adapter, fixture set or deterministic calculation module, plus its component-specific tests and handoff instructions.",

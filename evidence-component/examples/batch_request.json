@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "bundle_id": "SYNTHETIC-BATCH-001",
+  "issued_at": "2026-12-10T12:00:00Z",
+  "records": [
+    {
+      "record_id": "HOUSEHOLD-001",
+      "document_json": "{\"base_currency\":\"USD\",\"household_total\":\"323\",\"scope\":\"synthetic\"}"
+    },
+    {
+      "record_id": "TREASURY-001",
+      "document_json": "{\"base_currency\":\"USD\",\"gross_exposure\":\"450\",\"scope\":\"synthetic\"}"
+    },
+    {
+      "record_id": "POLICY-001",
+      "document_json": "{\"decision\":\"NOT_EVALUATED\",\"policy_id\":\"SYNTHETIC-EXAMPLE\"}"
+    }
+  ]
+}

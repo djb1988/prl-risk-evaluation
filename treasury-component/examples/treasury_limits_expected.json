@@ -1,0 +1,182 @@
+{
+  "result": {
+    "account_count": 4,
+    "all_configured_limits_satisfied": false,
+    "arithmetic": "exact_decimal_input_rational_output",
+    "as_of": "2026-12-10T12:00:00Z",
+    "base_currency": "USD",
+    "component_version": "0.1.0",
+    "counterparty_count": 3,
+    "counterparty_exposures": [
+      {
+        "breached": true,
+        "breached_limits": [
+          "max_weight",
+          "max_value"
+        ],
+        "counterparty_id": "BANK_A",
+        "gross_exposure_base": "220",
+        "group_id": "GROUP_A",
+        "max_value_base": "200",
+        "max_weight": "2/5",
+        "maximum_permitted_value_at_current_total": "180",
+        "minimum_reallocation_outside_scope_at_constant_total": "40",
+        "signed_headroom_base": "-40",
+        "weight": "22/45"
+      },
+      {
+        "breached": false,
+        "breached_limits": [],
+        "counterparty_id": "BANK_B",
+        "gross_exposure_base": "80",
+        "group_id": "GROUP_A",
+        "max_value_base": null,
+        "max_weight": "3/10",
+        "maximum_permitted_value_at_current_total": "135",
+        "minimum_reallocation_outside_scope_at_constant_total": "0",
+        "signed_headroom_base": "55",
+        "weight": "8/45"
+      },
+      {
+        "breached": true,
+        "breached_limits": [
+          "max_value"
+        ],
+        "counterparty_id": "BANK_C",
+        "gross_exposure_base": "150",
+        "group_id": "GROUP_C",
+        "max_value_base": "140",
+        "max_weight": "1/2",
+        "maximum_permitted_value_at_current_total": "140",
+        "minimum_reallocation_outside_scope_at_constant_total": "10",
+        "signed_headroom_base": "-10",
+        "weight": "1/3"
+      }
+    ],
+    "currency_exposures": [
+      {
+        "currency": "EUR",
+        "gross_exposure_base": "120",
+        "weight": "4/15"
+      },
+      {
+        "currency": "GBP",
+        "gross_exposure_base": "150",
+        "weight": "1/3"
+      },
+      {
+        "currency": "USD",
+        "gross_exposure_base": "180",
+        "weight": "2/5"
+      }
+    ],
+    "exposure_count": 4,
+    "fx_age_seconds": 60,
+    "fx_as_of": "2026-12-10T11:59:00Z",
+    "fx_quote_convention": "base_currency_units_per_one_source_currency_unit",
+    "gross_exposure_base": "450",
+    "group_count": 2,
+    "group_exposures": [
+      {
+        "breached": true,
+        "breached_limits": [
+          "max_weight",
+          "max_value"
+        ],
+        "gross_exposure_base": "300",
+        "group_id": "GROUP_A",
+        "max_value_base": "280",
+        "max_weight": "3/5",
+        "maximum_permitted_value_at_current_total": "270",
+        "minimum_reallocation_outside_scope_at_constant_total": "30",
+        "signed_headroom_base": "-30",
+        "weight": "2/3"
+      },
+      {
+        "breached": false,
+        "breached_limits": [],
+        "gross_exposure_base": "150",
+        "group_id": "GROUP_C",
+        "max_value_base": "150",
+        "max_weight": null,
+        "maximum_permitted_value_at_current_total": "150",
+        "minimum_reallocation_outside_scope_at_constant_total": "0",
+        "signed_headroom_base": "0",
+        "weight": "1/3"
+      }
+    ],
+    "instrument_exposures": [
+      {
+        "gross_exposure_base": "220",
+        "instrument_type": "deposit",
+        "weight": "22/45"
+      },
+      {
+        "gross_exposure_base": "80",
+        "instrument_type": "money_market_fund",
+        "weight": "8/45"
+      },
+      {
+        "gross_exposure_base": "150",
+        "instrument_type": "treasury_security",
+        "weight": "1/3"
+      }
+    ],
+    "limitations": [
+      "Amounts, identifiers, counterparty-group relationships, instrument types, FX and timestamps are caller declarations.",
+      "All amounts are positive gross exposures. No liability netting, guarantees, collateral offsets or derivative look-through is inferred.",
+      "No external balances, market rates, bank financial condition, credit ratings or legal group relationships are verified.",
+      "Limits are caller configuration, not regulatory, deposit-insurance or investment recommendations.",
+      "Each excess assumes unchanged total and movement outside that scope. Counterparty and group excesses overlap and must not be added.",
+      "No feasible transfer destination, trade, cash movement, insurance coverage or global remediation plan is supplied."
+    ],
+    "normalized_exposures": [
+      {
+        "account_id": "EU_OPERATING",
+        "amount_local": "100",
+        "counterparty_id": "BANK_A",
+        "currency": "EUR",
+        "exposure_id": "A_EUR",
+        "fx_to_base": "6/5",
+        "gross_exposure_base": "120",
+        "group_id": "GROUP_A",
+        "instrument_type": "deposit"
+      },
+      {
+        "account_id": "OPERATING",
+        "amount_local": "100",
+        "counterparty_id": "BANK_A",
+        "currency": "USD",
+        "exposure_id": "A_USD",
+        "fx_to_base": "1",
+        "gross_exposure_base": "100",
+        "group_id": "GROUP_A",
+        "instrument_type": "deposit"
+      },
+      {
+        "account_id": "RESERVE",
+        "amount_local": "80",
+        "counterparty_id": "BANK_B",
+        "currency": "USD",
+        "exposure_id": "B_USD",
+        "fx_to_base": "1",
+        "gross_exposure_base": "80",
+        "group_id": "GROUP_A",
+        "instrument_type": "money_market_fund"
+      },
+      {
+        "account_id": "UK_RESERVE",
+        "amount_local": "100",
+        "counterparty_id": "BANK_C",
+        "currency": "GBP",
+        "exposure_id": "C_GBP",
+        "fx_to_base": "3/2",
+        "gross_exposure_base": "150",
+        "group_id": "GROUP_C",
+        "instrument_type": "treasury_security"
+      }
+    ],
+    "schema_version": "1.0"
+  },
+  "status": "OK"
+}

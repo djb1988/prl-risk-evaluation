@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prl-fiduciary-evidence"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic integrity records binding caller policy and portfolio evaluation JSON"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
 prl-fiduciary-evidence = "prl_fiduciary_evidence.__main__:main"
+prl-evidence-batch = "prl_fiduciary_evidence.batch:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

@@ -1,3 +1,50 @@
+# PRL Fiduciary Evidence 0.2.0
+
+Distribution0.2.0 adds deterministic batch audit bundles and caller-anchored inclusion proofs. The original schema1.0 receipt generator/verifier and their0.1.0 engine output bytes remain unchanged. The new batch format binds arbitrary strict JSON object documents, so a bundle may include synthetic risk, treasury and policy records without pretending to validate their business meaning.
+
+## Batch CLI and API
+
+```bash
+python -m prl_fiduciary_evidence.batch generate < examples/batch_request.json
+python -m prl_fiduciary_evidence.batch proof --record-id TREASURY-001 < examples/batch_bundle.json
+python -m prl_fiduciary_evidence.batch verify --expected-bundle-sha256 69959d25712bc65ed0dde97688d0226a6b2011661cb3c2b44903ed86a042d3d3 < examples/batch_bundle.json
+python -m prl_fiduciary_evidence.batch verify-proof --expected-bundle-sha256 69959d25712bc65ed0dde97688d0226a6b2011661cb3c2b44903ed86a042d3d3 < examples/batch_proof.json
+```
+
+The installed command is `prl-evidence-batch`. APIs are `create_audit_bundle(request)`, `generate_inclusion_proof(bundle_json, record_id)`, `verify_audit_bundle(bundle_json, expected_bundle_sha256=...)` and `verify_inclusion_proof(proof_json, expected_bundle_sha256=...)`. Verification requires an external expected anchor. Supplying the anchor copied from the untrusted object being checked demonstrates self-consistency only; it does not establish authentic provenance.
+
+Generation and proof extraction emit canonical JSON bytes without a newline. Verification emits JSON and exits0 for a match or1 for a failed verification. Malformed command/input/anchor arguments return `INVALID_INPUT`, exit2 and no traceback. Every command reads stdin, writes stdout, and performs no file/network mutation.
+
+## Format and bounds
+
+A schema2.0 request supplies bundle_id, issued_at and1..1024 records. Each record has a unique bounded record_id and the original UTF-8 `document_json` string. Each document must be a strict JSON object under the existing `prl-json-v1` rules: no fractional/exponent number tokens, nonfinite numbers, duplicate keys or invalid Unicode. Exact decimal amounts should be strings. JSON integers remain within the JavaScript-safe range.
+
+Original document bytes are retained as canonical base64, with raw and canonical-document SHA256 digests and exact byte lengths. Individual documents are capped at262144 bytes; their total original size is capped at8388608 bytes. Complete JSON input/output is bounded to16MiB. Records sort by their ASCII record_id. Equal document bytes under different unique IDs are supported; duplicate IDs are rejected.
+
+The versioned algorithm is `prl-merkle-sha256-v1`, with domain bytes `PRL-AUDIT-BUNDLE-V1` followed by one zero byte:
+
+- Leaf: SHA256 of byte0, domain bytes, and the canonical record envelope.
+- Parent: SHA256 of byte1, domain bytes, left digest and right digest.
+- An unpaired last node is promoted unchanged; it is never duplicated.
+- Bundle anchor: SHA256 of byte2, domain bytes, the canonical metadata header and the tree root.
+
+The metadata header includes the exact schema/component/algorithm identifiers, bundle_id, issued_at and record_count. Its inclusion in the anchor prevents a matching record tree from authenticating altered metadata. Proof verification checks the exact leaf index, count, path length and sibling orientations. At1024 records the path has at most10 sibling hashes.
+
+This is a specified local encoding, not an RFC-conformance claim. The trusted anchor's provenance is the caller's responsibility. A matching digest proves integrity relative to that anchor; it is not a digital signature, identity check, timestamp authority, regulatory decision, suitability opinion or proof that the original portfolio data were correct.
+
+## Validation and compatibility
+
+Synthetic request, bundle, proof and verification examples are committed with JSON schemas. The tests include independent tree/anchor oracles, odd/even tree shapes, exact byte boundaries, content/header substitution, malformed paths and missing-anchor rejection. Old receipt fixtures and responses remain unchanged through the new distribution.
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+python evaluation-kit/build_wheel.py --output evaluation-kit/v15/build-a
+```
+
+The wheel has no third-party runtime requirements and imports neither risk nor treasury packages. Commercial rights and production use remain separately controlled by the owner.
+
+## Earlier receipt-interface documentation
+
 # PRL Fiduciary Evidence 0.1.0
 
 A standalone Python package that records exact caller-supplied policy, risk-request and risk-response JSON bytes in a deterministic SHA-256 evidence record. It has no third-party runtime dependencies, no network calls and no automatic file writes. The CLI reads standard input and writes JSON to standard output.

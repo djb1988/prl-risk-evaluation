@@ -1,0 +1,50 @@
+{
+  "build": {
+    "build_input_sha256": {
+      "prl_treasury_concentration/__init__.py": "c8a466314a2cad4d7d5e9d4cd43f1fd96d02ce8a820f7242c0728b8fb9cf02da",
+      "prl_treasury_concentration/__main__.py": "82e9173aeb9444a05e76a0e3c13e3a760a9fb58f00e51cc42176ecdedcb6a9cf",
+      "prl_treasury_concentration/checker.py": "4f550c0ead1e6a435b1e0ec01307b9903ff513e6eaecce36461b49b62c4c638c",
+      "pyproject.toml": "32eada74fa6663f76a81a3fe1e9cc153c57980f9a091f4c28e2ac651899c507d"
+    },
+    "build_recipe_sha256": "87fb49ad60f9e1492f16426e1552cef53cd4aa082cdc4a409705300fe57414f5",
+    "build_tools": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "package_version": "0.1.0",
+    "python_version": "3.12.16",
+    "pythonhashseed": "0",
+    "reproducibility_scope": "Identical source, Python and build-tool versions; fixed ZIP timestamp and Python hash seed.",
+    "runtime_requires_dist": [],
+    "source_date_epoch": 315532800,
+    "wheel_bytes": 6246,
+    "wheel_sha256": "bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4"
+  },
+  "component": "prl_treasury_concentration",
+  "distribution_version": "0.1.0",
+  "installed_acceptance": {
+    "module_resolved_inside_clean_venv": true,
+    "runtime_requires_dist": [],
+    "source_checkout_not_imported": true,
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "expected_failures": [],
+      "failures": [],
+      "seconds": 0.5194428720005817,
+      "skips": [],
+      "stderr": "",
+      "stdout": "",
+      "subtests": 40,
+      "tests_run": 39,
+      "unexpected_successes": []
+    },
+    "version": "0.1.0",
+    "wheel_sha256": "bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4"
+  },
+  "schema_version": 1,
+  "scope": "Actual reproducible builds and installed-wheel synthetic tests. Local paths and install chatter omitted. No independent financial validation or production SLA.",
+  "two_builds_identical": true,
+  "wheel": "../downloads/prl_treasury_concentration-0.1.0-py3-none-any.whl"
+}

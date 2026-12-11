@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run Portfolio Risk Labs risk, treasury concentration and evidence components locally with versioned wheels, six verified examples and measured synthetic benchmarks.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PRL — Local integration kit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="integration-page">
+  <a class="skip" href="#components">Skip to components</a>
+  <header class="topbar"><a href="./" class="brand">Portfolio Risk Labs</a><nav aria-label="Main"><a href="./#sandbox">Browser sandbox</a><a href="#components">Components</a><a href="#examples">Examples</a><a href="#benchmarks">Benchmarks</a><a href="commercial-options.html">Options</a></nav><a class="contact" href="mailto:hello@portfoliorisklabs.com?subject=PRL%20component%20evaluation">Discuss one test case ↗</a></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">VERSIONED COMPONENTS / REPRODUCIBLE INPUTS</p>
+      <h1>A small integration.<br><span>An inspectable result.</span></h1>
+      <p class="intro">Run risk, treasury concentration and evidence checks in your own Python environment. Start with a synthetic fixture, compare the exact output, then define the acceptance case that matters to your team.</p>
+      <div class="hero-meta"><span>Three components · zero runtime dependencies</span><span>Six executed integration examples</span><span>Exact decimal inputs · rational outputs</span></div>
+      <p class="method-note">The existing browser sandbox retains its risk schema 3.0 and single-receipt examples. The new interfaces below run through the downloaded Python components.</p>
+    </section>
+    <section id="components" class="bottom-section" aria-labelledby="components-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / SELECT A CONTRACT</p><h2 id="components-title">Three bounded building blocks.</h2></div><a class="text-link" href="downloads/SHA256SUMS.txt">Verify all wheel checksums ↗</a></div>
+      <div class="evidence-grid">
+        <article class="card"><p class="eyebrow">RISK 0.4.0 / SCHEMA 4.0</p><h3>Normalize. Aggregate. Inspect a cap.</h3><p>Caller-supplied FX quotes normalize holdings before exact household, sector and asset-class concentration checks. Each cap scenario has an explicit independent scope.</p><p class="small muted">An independent excess is not a joint optimizer or an executable trade plan. Quotes, timestamps and classifications remain caller declarations.</p><a class="text-link" href="downloads/prl_risk_component-0.4.0-py3-none-any.whl" download>Download risk 0.4.0 ↗</a><p><a href="sdk/fixtures/v4_multicurrency.json">Input fixture</a> · <a href="sdk/fixtures/v4_multicurrency_expected.json">Exact output</a> · <a href="evidence/prl_risk_component-0.4.0.json">Acceptance evidence</a></p></article>
+        <article class="card"><p class="eyebrow">TREASURY 0.1.0 / SCHEMA 1.0</p><h3>See counterparty and group exposure.</h3><p>Measure positive gross exposure against complete counterparty and group limits. Missing rates, relationships or required limits produce explicit input rejection.</p><p class="small muted">Overlapping group and counterparty excesses cannot be summed into a cash-movement plan. No creditworthiness or deposit-coverage conclusion is supplied.</p><a class="text-link" href="downloads/prl_treasury_concentration-0.1.0-py3-none-any.whl" download>Download treasury 0.1.0 ↗</a><p><a href="sdk/fixtures/treasury_limits.json">Input fixture</a> · <a href="sdk/fixtures/treasury_limits_expected.json">Exact output</a> · <a href="evidence/prl_treasury_concentration-0.1.0.json">Acceptance evidence</a></p></article>
+        <article class="card"><p class="eyebrow">EVIDENCE 0.2.0 / BATCH SCHEMA 2.0</p><h3>Retain an anchor. Verify a record.</h3><p>Create deterministic audit bundles and inclusion proofs for individual records. Verify them against a trusted bundle fingerprint retained separately.</p><p class="small muted">A fingerprint proves integrity relative to that anchor. It does not authenticate an author, a timestamp or the truth of a financial assertion.</p><a class="text-link" href="downloads/prl_fiduciary_evidence-0.2.0-py3-none-any.whl" download>Download evidence 0.2.0 ↗</a><p><a href="sdk/fixtures/batch_request.json">Input fixture</a> · <a href="sdk/fixtures/batch_bundle.json">Bundle</a> · <a href="evidence/prl_fiduciary_evidence-0.2.0.json">Acceptance evidence</a></p></article>
+      </div>
+    </section>
+    <section id="examples" class="bottom-section" aria-labelledby="examples-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / REPRODUCE THE BOUNDARY</p><h2 id="examples-title">Six examples with recorded execution.</h2></div><a class="text-link" href="sdk/README.md">Open the complete integration guide ↗</a></div>
+      <div class="evidence-grid">
+        <article class="card"><h3>Python SDK</h3><p>Direct calls with complete fixture comparisons and negative-input checks.</p><ul><li><a href="sdk/python/risk_v4.py">Risk and FX normalization</a></li><li><a href="sdk/python/treasury_v1.py">Treasury limits</a></li><li><a href="sdk/python/evidence_batch.py">Batch evidence and anchored proof</a></li></ul></article>
+        <article class="card"><h3>Node and TypeScript</h3><p>Bounded local Python subprocess calls, exact string values and full response comparisons.</p><ul><li><a href="sdk/node/risk_v4.mjs">Node risk example</a></li><li><a href="sdk/typescript/treasury_v1.ts">TypeScript treasury example</a></li></ul><p class="small muted">Executed under Node 24. TypeScript used native type stripping; static typechecking is unverified.</p></article>
+        <article class="card"><h3>Local FastAPI adapter</h3><p>Eight ASGI checks cover success, invalid input, size and content type bounds, timeouts and backend identity.</p><a class="text-link" href="sdk/fastapi/app.py">Inspect the adapter ↗</a><p class="small muted">An in-process example with optional framework dependencies. No listening port or hosted service is supplied.</p></article>
+      </div>
+      <p class="method-note"><a href="sdk/verification/acceptance.json">Read actual execution evidence</a>. A <a href="sdk/go/treasury/main.go">Go source example</a> is also available; its compilation and execution remain unverified because the recorded environment lacked the Go language toolchain.</p>
+    </section>
+    <section id="benchmarks" class="bottom-section" aria-labelledby="benchmarks-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / MEASURE THE SAME FIXTURE</p><h2 id="benchmarks-title">API and CLI costs, shown separately.</h2></div><a class="text-link" href="sdk/benchmarks/synthetic_latency.json">Inspect raw measurements ↗</a></div>
+      <div class="card"><img class="benchmark-chart" src="sdk/benchmarks/synthetic_latency.svg" alt="Median and p95 latency across six installed Python API and CLI series on fixed synthetic fixtures. The horizontal time axis is logarithmic." width="1100" height="560"><p>375 measured samples across three small fixtures, with 444 complete output comparisons including warmups. API timings exclude JSON conversion and process startup; CLI timings include those costs.</p><p class="small muted">These local measurements do not establish maximum-size behavior, deployed HTTP latency or a production SLA. <a href="sdk/README.md#measured-benchmarks">Methods and environment</a> · <a href="sdk/benchmarks/synthetic_latency.csv">CSV samples</a> · <a href="sdk/benchmarks/synthetic_latency.svg">Standalone chart</a></p></div>
+    </section>
+    <section class="bottom-section"><div class="card evaluation"><p class="eyebrow">A CONCRETE EVALUATION</p><h2>Bring one supported input and expected result.</h2><p>Define a small acceptance case before discussing integration scope. The public kit includes synthetic examples, checksums and reproducible component tests.</p><a class="primary" href="mailto:hello@portfoliorisklabs.com?subject=PRL%20component%20acceptance%20case">Discuss an evaluation ↗</a><p><a href="commercial-options.html">Review proposed product and scoped-work options</a></p></div></section>
+  </main>
+  <footer><span>Portfolio Risk Labs · Risk 0.4.0 · Treasury 0.1.0 · Evidence 0.2.0</span><span>Local components. Caller-supplied data. Written terms for production or redistribution.</span><a href="./">Return to the browser sandbox</a></footer>
+</body>
+</html>

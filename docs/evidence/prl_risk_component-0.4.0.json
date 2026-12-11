@@ -1,0 +1,58 @@
+{
+  "build": {
+    "build_input_sha256": {
+      "prl_risk_component/__init__.py": "01a34b7e0103a48d0c0204632675459a3bdf6254995fabedbd8a27fef875951c",
+      "prl_risk_component/__main__.py": "97a661e1bc419e1cd5cc4188dad303088ef6406dd8124b26e91a666bf9edf471",
+      "prl_risk_component/_core.py": "fd49863e6ff939834351457f00c615178a703b11c5c8ffc9f789426f69cb0f02",
+      "prl_risk_component/concentration.py": "9af642b44d9877d2a5448d5077ae90f9bac7fe4946e54c89176ff92b778a8e27",
+      "prl_risk_component/contract.py": "666343de0fd728cdbff29834f18014d15da0d29bdb720c440a7914646c876166",
+      "prl_risk_component/household.py": "0b448cc4b9cff6415f9f2e4c369b34839ce6b13b4f5460cacdf0ace85021d962",
+      "prl_risk_component/rebalance.py": "c4b82e0c24a708f8f872deb0ed8e3edb690e2617c9846763b3ea3171645ae84f",
+      "prl_risk_component/stress.py": "c8083ebc0522b6ff09b64708e8a9ee57a16ac6894d5e688a4212906a29c1b2a7",
+      "prl_risk_component/v2.py": "d64b84e9b3ae8b627ce60514bde914781718059d040ae2d956cf22c04354509f",
+      "prl_risk_component/v3.py": "5e81309bd03a4f5c8df05a114be821999287d6eb4a63e963ded87ec8e93c26d6",
+      "prl_risk_component/v4.py": "cfa7b76df0f773ed3914b0ac0cdd49b72c2ae1316229eaa53fd83bfb0ef77247",
+      "pyproject.toml": "c11460e4b25d4487fa346ad83d0504596baa99f421e620f2477e289189316f55"
+    },
+    "build_recipe_sha256": "351da0171739cb3b529f12d49cbb9dfa029761efe8c53cc60a3b796a381e86be",
+    "build_tools": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "package_version": "0.4.0",
+    "python_version": "3.12.16",
+    "pythonhashseed": "0",
+    "reproducibility_scope": "Identical source, Python and build-tool versions; fixed ZIP timestamp and Python hash seed.",
+    "runtime_requires_dist": [],
+    "source_date_epoch": 315532800,
+    "wheel_bytes": 23511,
+    "wheel_sha256": "ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c"
+  },
+  "component": "prl_risk_component",
+  "distribution_version": "0.4.0",
+  "installed_acceptance": {
+    "module_resolved_inside_clean_venv": true,
+    "runtime_requires_dist": [],
+    "source_checkout_not_imported": true,
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "expected_failures": [],
+      "failures": [],
+      "seconds": 2.125969755999904,
+      "skips": [],
+      "stderr": "",
+      "stdout": "",
+      "subtests": 268,
+      "tests_run": 131,
+      "unexpected_successes": []
+    },
+    "version": "0.4.0",
+    "wheel_sha256": "ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c"
+  },
+  "schema_version": 1,
+  "scope": "Actual reproducible builds and installed-wheel synthetic tests. Local paths and install chatter omitted. No independent financial validation or production SLA.",
+  "two_builds_identical": true,
+  "wheel": "../downloads/prl_risk_component-0.4.0-py3-none-any.whl"
+}

@@ -1,0 +1,553 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "OK"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "4.0"
+        },
+        "component_version": {
+          "const": "0.4.0"
+        },
+        "arithmetic": {
+          "const": "exact_decimal_input_rational_output"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "base_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "fx_as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "fx_age_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fx_quote_convention": {
+          "const": "base_currency_units_per_one_source_currency_unit"
+        },
+        "fx_rates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+            "maxLength": 5000
+          },
+          "minProperties": 1,
+          "maxProperties": 100,
+          "propertyNames": {
+            "pattern": "^[A-Z]{3}$"
+          }
+        },
+        "household": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "account_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "position_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_market_value_base": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+              "maxLength": 5000
+            },
+            "cash_value_base": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+              "maxLength": 5000
+            },
+            "accounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "position_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "position_count",
+                  "market_value_base"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            },
+            "positions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "position_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "ticker": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "market_value_local": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "fx_to_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "sector": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "asset_class": {
+                    "enum": [
+                      "equity",
+                      "technology_equity",
+                      "bond",
+                      "cash",
+                      "tbill",
+                      "other"
+                    ]
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "position_id",
+                  "ticker",
+                  "currency",
+                  "market_value_local",
+                  "fx_to_base",
+                  "market_value_base",
+                  "sector",
+                  "asset_class"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "ticker_exposures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ticker": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "weight": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "max_weight": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "limit_evaluated": {
+                    "type": "boolean"
+                  },
+                  "breached": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "excess_value_at_constant_total": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sector": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "asset_class": {
+                    "enum": [
+                      "equity",
+                      "technology_equity",
+                      "bond",
+                      "cash",
+                      "tbill",
+                      "other"
+                    ]
+                  }
+                },
+                "required": [
+                  "ticker",
+                  "market_value_base",
+                  "weight",
+                  "max_weight",
+                  "limit_evaluated",
+                  "breached",
+                  "excess_value_at_constant_total",
+                  "sector",
+                  "asset_class"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "sector_exposures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sector": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "weight": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "max_weight": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "limit_evaluated": {
+                    "type": "boolean"
+                  },
+                  "breached": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "excess_value_at_constant_total": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "sector",
+                  "market_value_base",
+                  "weight",
+                  "max_weight",
+                  "limit_evaluated",
+                  "breached",
+                  "excess_value_at_constant_total"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "asset_class_exposures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "asset_class": {
+                    "enum": [
+                      "equity",
+                      "technology_equity",
+                      "bond",
+                      "cash",
+                      "tbill",
+                      "other"
+                    ]
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "weight": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "max_weight": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "limit_evaluated": {
+                    "type": "boolean"
+                  },
+                  "breached": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "excess_value_at_constant_total": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "asset_class",
+                  "market_value_base",
+                  "weight",
+                  "max_weight",
+                  "limit_evaluated",
+                  "breached",
+                  "excess_value_at_constant_total"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 6
+            },
+            "currency_exposures": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "market_value_base": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  "weight": {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  }
+                },
+                "required": [
+                  "currency",
+                  "market_value_base",
+                  "weight"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "concentration": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "hhi": {
+                  "type": "string",
+                  "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                  "maxLength": 5000
+                },
+                "effective_positions": {
+                  "type": "string",
+                  "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                  "maxLength": 5000
+                },
+                "cash_method": {
+                  "const": "all_cash_tickers_one_bucket"
+                }
+              },
+              "required": [
+                "hhi",
+                "effective_positions",
+                "cash_method"
+              ]
+            }
+          },
+          "required": [
+            "account_count",
+            "position_count",
+            "total_market_value_base",
+            "cash_value_base",
+            "accounts",
+            "positions",
+            "ticker_exposures",
+            "sector_exposures",
+            "asset_class_exposures",
+            "currency_exposures",
+            "concentration"
+          ]
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "any_evaluated_limit_breached": {
+              "type": "boolean"
+            },
+            "uncapped_sectors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "minItems": 0,
+              "maxItems": 10000
+            },
+            "uncapped_asset_classes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "equity",
+                  "technology_equity",
+                  "bond",
+                  "cash",
+                  "tbill",
+                  "other"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 6
+            },
+            "calculation": {
+              "type": "string"
+            },
+            "scope": {
+              "const": "independent_axis_excesses_not_additive_or_a_joint_trade_plan"
+            }
+          },
+          "required": [
+            "any_evaluated_limit_breached",
+            "uncapped_sectors",
+            "uncapped_asset_classes",
+            "calculation",
+            "scope"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "schema_version",
+        "component_version",
+        "arithmetic",
+        "as_of",
+        "base_currency",
+        "fx_as_of",
+        "fx_age_seconds",
+        "fx_quote_convention",
+        "fx_rates",
+        "household",
+        "limits",
+        "limitations"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "result"
+  ]
+}

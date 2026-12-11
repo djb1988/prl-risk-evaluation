@@ -420,7 +420,7 @@ class V2BoundaryAndPreservationTests(unittest.TestCase):
         old = self.cli(legacy, "prl_risk_component")
         self.assertEqual(old.returncode, 0)
         self.assertEqual(json.loads(old.stdout)["result"]["component_version"], "0.1.1")
-        self.assertEqual(__version__, "0.3.0")
+        self.assertEqual(__version__, "0.4.0")
 
     def test_exact_one_mib_is_accepted_larger_rejected(self):
         valid = json.dumps(request()).encode()

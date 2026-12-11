@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "const": "OK"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "component_version": {
+          "const": "0.1.0"
+        },
+        "arithmetic": {
+          "const": "exact_decimal_input_rational_output"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "base_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "fx_as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "fx_age_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fx_quote_convention": {
+          "const": "base_currency_units_per_one_source_currency_unit"
+        },
+        "gross_exposure_base": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000
+        },
+        "exposure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "account_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counterparty_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "group_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "normalized_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exposure_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "account_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "counterparty_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "group_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "instrument_type": {
+                "enum": [
+                  "deposit",
+                  "money_market_fund",
+                  "treasury_security",
+                  "other"
+                ]
+              },
+              "amount_local": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "fx_to_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "gross_exposure_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              }
+            },
+            "required": [
+              "exposure_id",
+              "account_id",
+              "counterparty_id",
+              "group_id",
+              "currency",
+              "instrument_type",
+              "amount_local",
+              "fx_to_base",
+              "gross_exposure_base"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "counterparty_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "counterparty_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "group_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "gross_exposure_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "weight": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "max_weight": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_value_base": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maximum_permitted_value_at_current_total": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "signed_headroom_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "minimum_reallocation_outside_scope_at_constant_total": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "breached": {
+                "type": "boolean"
+              },
+              "breached_limits": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "max_weight",
+                    "max_value"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "counterparty_id",
+              "group_id",
+              "gross_exposure_base",
+              "weight",
+              "max_weight",
+              "max_value_base",
+              "maximum_permitted_value_at_current_total",
+              "signed_headroom_base",
+              "minimum_reallocation_outside_scope_at_constant_total",
+              "breached",
+              "breached_limits"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "group_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "group_id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+              },
+              "gross_exposure_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "weight": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "max_weight": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_value_base": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                    "maxLength": 5000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maximum_permitted_value_at_current_total": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "signed_headroom_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "minimum_reallocation_outside_scope_at_constant_total": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "breached": {
+                "type": "boolean"
+              },
+              "breached_limits": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "max_weight",
+                    "max_value"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "group_id",
+              "gross_exposure_base",
+              "weight",
+              "max_weight",
+              "max_value_base",
+              "maximum_permitted_value_at_current_total",
+              "signed_headroom_base",
+              "minimum_reallocation_outside_scope_at_constant_total",
+              "breached",
+              "breached_limits"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "instrument_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "instrument_type": {
+                "enum": [
+                  "deposit",
+                  "money_market_fund",
+                  "treasury_security",
+                  "other"
+                ]
+              },
+              "gross_exposure_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "weight": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              }
+            },
+            "required": [
+              "instrument_type",
+              "gross_exposure_base",
+              "weight"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "currency_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "gross_exposure_base": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              },
+              "weight": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+                "maxLength": 5000
+              }
+            },
+            "required": [
+              "currency",
+              "gross_exposure_base",
+              "weight"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "all_configured_limits_satisfied": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "schema_version",
+        "component_version",
+        "arithmetic",
+        "as_of",
+        "base_currency",
+        "fx_as_of",
+        "fx_age_seconds",
+        "fx_quote_convention",
+        "gross_exposure_base",
+        "exposure_count",
+        "account_count",
+        "counterparty_count",
+        "group_count",
+        "normalized_exposures",
+        "counterparty_exposures",
+        "group_exposures",
+        "instrument_exposures",
+        "currency_exposures",
+        "all_configured_limits_satisfied",
+        "limitations"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "result"
+  ]
+}

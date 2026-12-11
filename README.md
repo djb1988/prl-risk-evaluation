@@ -1,27 +1,46 @@
-# Portfolio Risk Labs — risk and evidence evaluation
+# Portfolio Risk Labs — risk, treasury and evidence evaluation
 
-Evaluate a small, deterministic portfolio calculation: household aggregation, exact concentration metrics and lot-aware cap-sale simulation.
+Three small Python components expose deterministic calculations through versioned JSON, Python and command-line interfaces. Each component has no third-party runtime dependencies. The optional integration examples use separately documented development frameworks.
 
-- **Interactive sandbox:** https://djb1988.github.io/prl-risk-evaluation/
-- [Technical evaluation and offline quickstart](docs/evidence/README.md)
-- [Household methods and limits](docs/evidence/household-methods.md)
-- [Python wheel](docs/downloads/prl_risk_component-0.3.0-py3-none-any.whl) · [SHA-256](docs/downloads/SHA256SUMS.txt)
-- [Request schema](docs/schemas/v3-request.schema.json) · [Response schema](docs/schemas/v3-response.schema.json)
+| Component | Distribution | New interface | Evaluate |
+|---|---|---|---|
+| Risk | 0.4.0 | Schema 4.0; caller-supplied FX normalization, household concentration, sector and asset-class cap scenarios | [Source and contract](component/README.md) · [Wheel](docs/downloads/prl_risk_component-0.4.0-py3-none-any.whl) |
+| Treasury concentration | 0.1.0 | Schema 1.0; counterparty and group gross exposure, complete configured limit checks | [Source and contract](treasury-component/README.md) · [Wheel](docs/downloads/prl_treasury_concentration-0.1.0-py3-none-any.whl) |
+| Evidence | 0.2.0 | Batch schema 2.0; deterministic manifests and per-record inclusion proofs verified against a retained trusted anchor | [Source and contract](evidence-component/README.md) · [Wheel](docs/downloads/prl_fiduciary_evidence-0.2.0-py3-none-any.whl) |
 
-The browser calculations run locally without a portfolio upload or account connection. Synthetic fixtures are supplied. The component has no third-party runtime dependencies. From `component`, run `python -m unittest discover -s tests -v` to exercise the component tests, or `python -m prl_risk_component.v3 < examples/v3_household.json` to reproduce the example. Python 3.10+ is declared; the recorded runtime is CPython 3.12.16 on Linux.
+- [Live browser evaluation](https://djb1988.github.io/prl-risk-evaluation/) preserves the risk schema 3.0 and original single-receipt demonstrations.
+- [Integration overview](https://djb1988.github.io/prl-risk-evaluation/integrations.html) links the new downloads, examples and measured benchmarks.
+- [Six executed integration examples](docs/sdk/README.md) cover Python, Node, native TypeScript execution and a local FastAPI/ASGI adapter. A supplied Go source example is explicitly unexecuted in the recorded environment; static TypeScript typechecking is also unverified.
+- [SHA-256 checksums](docs/downloads/SHA256SUMS.txt) cover the three new wheels and both preserved older downloads.
+- [Proposed commercial options](https://djb1988.github.io/prl-risk-evaluation/commercial-options.html) describe bounded pilots, component licensing and scoped work.
 
-All account categories and holding periods are caller declarations. This is a fixed-price fractional-sale model, not a tax optimizer, tax bill, investment recommendation or executable order. Cash concentration can rise after satisfying a non-cash ticker cap. Benchmark measurements describe one synthetic local workload; they are not an SLA or independent financial validation.
+## Reproduce a calculation
 
-This repository contains only the technical evaluation surface and component source. No open-source license is supplied by this publication. Contact **hello@portfoliorisklabs.com** to discuss production, redistribution, OEM evaluation or licensing terms. No commercial demand, valuation or ownership clearance is established by a public artifact.
+Install a local wheel without dependency downloads, then feed the selected synthetic JSON fixture to its explicitly versioned interface:
 
-## Product and scoped-work options
+```bash
+python -m pip install --no-index --no-deps docs/downloads/prl_risk_component-0.4.0-py3-none-any.whl
+python -m prl_risk_component.v4 < component/examples/v4_multicurrency.json
+```
 
-[Proposed commercial options](https://djb1988.github.io/prl-risk-evaluation/commercial-options.html) cover evaluation, OEM licensing, integration projects and a nonexclusive internal component-source license. Prices are nonbinding and subject to scope, capacity, rights review and a written agreement.
+The [SDK instructions](docs/sdk/README.md) install all three wheels into an isolated environment, compare entire outputs with recorded fixtures, and document the additional dependencies for the optional ASGI example and chart renderer.
 
-## Evidence component 0.1.0
+## Evidence and limits
 
-The [separate evidence package](evidence-component/README.md) binds original JSON documents and declared record metadata to reproducible SHA-256 fingerprints. [Download its wheel](docs/downloads/prl_fiduciary_evidence-0.1.0-py3-none-any.whl). It verifies internal consistency and equality to a caller-retained fingerprint, not author authenticity, trusted time, legal compliance or suitability. An attacker can regenerate an unanchored record. The browser demonstrates alteration detection with a retained reference and an optional exact serialized-byte check.
+The recorded installed-wheel acceptance totals **241 test methods and 566 subtests**, with no failures, errors, skips or expected failures. Each wheel was built twice with identical bytes under the recorded toolchain. The technical receipts retain exact source, wheel and build-recipe hashes:
 
-## Build-versus-buy calculator
+- [Risk 0.4.0 acceptance](docs/evidence/prl_risk_component-0.4.0.json)
+- [Treasury 0.1.0 acceptance](docs/evidence/prl_treasury_concentration-0.1.0.json)
+- [Evidence 0.2.0 acceptance](docs/evidence/prl_fiduciary_evidence-0.2.0.json)
+- [Integration acceptance](docs/sdk/verification/acceptance.json)
+- [Measured benchmark chart](docs/sdk/benchmarks/synthetic_latency.svg), [raw samples](docs/sdk/benchmarks/synthetic_latency.csv) and [methods](docs/sdk/README.md#measured-benchmarks)
 
-The browser cost model uses exact integer cents and an explicit annual-renewal cash schedule. All initial inputs are editable hypothetical assumptions; none is a PRL quote or a savings forecast. Both buying-favored and building-favored examples are supplied. No hosted API, trading connection or account access is introduced.
+Benchmark observations describe small fixed synthetic workloads in one recorded environment. API measurements exclude process startup and JSON conversion; CLI measurements include those costs. These are separate measurements, with no deployed-service latency or uptime claim.
+
+FX quotes, timestamps, classifications, bank/group relationships and limits are supplied by the caller. Independent cap excesses can overlap and must not be added into an aggregate trading or cash-movement plan. The components do not independently verify market prices, creditworthiness, deposit coverage, tax treatment or regulatory compliance. Evidence verification establishes integrity relative to a retained anchor; it does not authenticate an author or establish the truth of an underlying assertion.
+
+## Compatibility
+
+The risk distribution preserves the earlier v1/v2/v3 APIs and the evidence distribution preserves its original single-receipt API. A distribution upgrade does not silently translate an old input schema. The [risk 0.3.0 wheel](docs/downloads/prl_risk_component-0.3.0-py3-none-any.whl) and [evidence 0.1.0 wheel](docs/downloads/prl_fiduciary_evidence-0.1.0-py3-none-any.whl) remain available with their historical hashes.
+
+Publication supplies an evaluation surface, not an open-source license, warranty, investment recommendation or ownership-clearance opinion. Production and redistribution rights require an appropriate written agreement. Contact **hello@portfoliorisklabs.com** with one supported input shape and an expected result to discuss an evaluation.

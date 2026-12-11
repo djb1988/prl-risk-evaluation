@@ -306,7 +306,7 @@ class V3CliAndPreservationTests(unittest.TestCase):
         for module in ("prl_risk_component","prl_risk_component.v2"):
             self.assertEqual(self.cli(json.dumps(data).encode(),module).returncode,2)
         self.assertEqual(self.cli((ROOT/"examples/v2_custom.json").read_bytes()).returncode,2)
-        self.assertEqual(__version__,"0.3.0")
+        self.assertEqual(__version__,"0.4.0")
 
     def test_four_mib_boundary_is_exact(self):
         raw=json.dumps(fixture()).encode();raw+=b" "*(4194304-len(raw))
@@ -345,7 +345,7 @@ class V3CliAndPreservationTests(unittest.TestCase):
         for path,digest in expected.items():
             with self.subTest(path=path): self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest)
         test=(ROOT/"tests/test_v2.py").read_bytes()
-        before=test.replace(b'self.assertEqual(__version__, "0.3.0")',b'self.assertEqual(__version__, "0.2.0")')
+        before=test.replace(b'self.assertEqual(__version__, "0.4.0")',b'self.assertEqual(__version__, "0.2.0")')
         self.assertNotEqual(test,before)
         self.assertEqual(hashlib.sha256(before).hexdigest(),"1406157115033f453cb70a53a3e8af261a71ac7b4dccb5ae509d7ab9d98f71a8")
 

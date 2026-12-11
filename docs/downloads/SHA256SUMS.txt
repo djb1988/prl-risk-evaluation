@@ -1,2 +1,5 @@
-b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4  prl_risk_component-0.3.0-py3-none-any.whl
 e80e49fe7f0e79e72307e6307ddf193a195dab336a73291c61324546f220def1  prl_fiduciary_evidence-0.1.0-py3-none-any.whl
+5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8  prl_fiduciary_evidence-0.2.0-py3-none-any.whl
+b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4  prl_risk_component-0.3.0-py3-none-any.whl
+ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c  prl_risk_component-0.4.0-py3-none-any.whl
+bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4  prl_treasury_concentration-0.1.0-py3-none-any.whl

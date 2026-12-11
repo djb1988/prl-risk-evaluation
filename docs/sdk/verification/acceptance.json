@@ -1,0 +1,227 @@
+{
+  "artifact_sha256": {
+    "README.md": "ec9fc5baf75b3ea3961a7d3b3f367357cfa29c49be4809e795005b52814eb374",
+    "benchmarks/synthetic_latency.csv": "00ff58ce61c545a40c8b2f962309e331dddc92723697a96f1fc75a300a0d1142",
+    "benchmarks/synthetic_latency.json": "e8890c1d0b23a94154c95780d2b05ceec882b301a6ddae0d9b21d0ea9106b05e",
+    "benchmarks/synthetic_latency.svg": "3cbcde3f58b160c7e1daec8b61670a36b42648a7980b6a6317d850c368a961a5",
+    "verification/wheels.json": "ec2d8076d56b66486cdb30fabfe168d7745121829775b6ff60f2568f4d2526d9"
+  },
+  "benchmark_run": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\"correctness_comparisons\": 444, \"raw_samples\": 375, \"series\": 6, \"status\": \"PASS\"}\n"
+  },
+  "chart_run": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\"chart\": \"synthetic_latency.svg\", \"series\": 6, \"status\": \"PASS\"}\n"
+  },
+  "component_installation": {
+    "modules": [
+      {
+        "inside_clean_venv": true,
+        "module": "prl_risk_component",
+        "requires_dist": [],
+        "version": "0.4.0"
+      },
+      {
+        "inside_clean_venv": true,
+        "module": "prl_treasury_concentration",
+        "requires_dist": [],
+        "version": "0.1.0"
+      },
+      {
+        "inside_clean_venv": true,
+        "module": "prl_fiduciary_evidence",
+        "requires_dist": [],
+        "version": "0.2.0"
+      }
+    ],
+    "no_dependencies": true,
+    "offline": true,
+    "source_checkout_not_imported": true,
+    "wheels": [
+      {
+        "distribution": "prl-risk-component",
+        "filename": "prl_risk_component-0.4.0-py3-none-any.whl",
+        "runtime_requires_dist": [],
+        "sha256": "ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c",
+        "version": "0.4.0"
+      },
+      {
+        "distribution": "prl-treasury-concentration",
+        "filename": "prl_treasury_concentration-0.1.0-py3-none-any.whl",
+        "runtime_requires_dist": [],
+        "sha256": "bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4",
+        "version": "0.1.0"
+      },
+      {
+        "distribution": "prl-fiduciary-evidence",
+        "filename": "prl_fiduciary_evidence-0.2.0-py3-none-any.whl",
+        "runtime_requires_dist": [],
+        "sha256": "5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8",
+        "version": "0.2.0"
+      }
+    ]
+  },
+  "environment": {
+    "fastapi_optional_dependencies_present": {
+      "fastapi": true,
+      "httpx": true
+    },
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "typescript_static_typecheck": "UNEXECUTED; native type stripping is execution, not typechecking."
+  },
+  "examples": [
+    {
+      "exit_code": 0,
+      "id": "python-risk_v4",
+      "result": {
+        "exact_hhi": "50489/104329",
+        "example": "python-risk-v4",
+        "missing_rate_rejected": true,
+        "status": "PASS",
+        "total_market_value_base": "323"
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "id": "python-treasury_v1",
+      "result": {
+        "bank_a_independent_excess": "40",
+        "example": "python-treasury-v1",
+        "gross_exposure_base": "450",
+        "missing_limit_rejected": true,
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "id": "python-evidence_batch",
+      "result": {
+        "bundle_anchor": "69959d25712bc65ed0dde97688d0226a6b2011661cb3c2b44903ed86a042d3d3",
+        "example": "python-evidence-batch",
+        "inclusion_record_id": "TREASURY-001",
+        "record_count": 3,
+        "status": "PASS",
+        "wrong_anchor_rejected": true
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "id": "node-risk-v4",
+      "result": {
+        "example": "node-risk-v4",
+        "independent_tech_excess": "93/2",
+        "status": "PASS",
+        "total_market_value_base": "323"
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "id": "typescript-treasury-v1",
+      "result": {
+        "bank_a_independent_excess": "40",
+        "example": "typescript-treasury-v1",
+        "gross_exposure_base": "450",
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "id": "fastapi-risk-v4",
+      "result": {
+        "checks": [
+          "installed_wheel_exact_success",
+          "missing_rate_maps_to_400",
+          "duplicate_keys_reach_engine",
+          "oversized_body_rejected",
+          "content_type_required",
+          "timeout_never_returns_success",
+          "unexpected_backend_version_rejected",
+          "malformed_backend_response_rejected"
+        ],
+        "example": "fastapi-risk-v4",
+        "network_scope": "In-process ASGI transport; no listening port.",
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "id": "go-treasury-v1",
+      "reason": "No Go language toolchain was found. The available go command did not identify as the Go compiler.",
+      "runtime_probe": "Go: Unknown option: version",
+      "status": "UNEXECUTED"
+    }
+  ],
+  "executed_pass_count": 6,
+  "failed_examples": [],
+  "publication_inventory": [
+    "README.md",
+    "benchmark.py",
+    "benchmarks/synthetic_latency.csv",
+    "benchmarks/synthetic_latency.json",
+    "benchmarks/synthetic_latency.svg",
+    "fastapi/app.py",
+    "fastapi/check_adapter.py",
+    "fixtures/MANIFEST.json",
+    "fixtures/batch_bundle.json",
+    "fixtures/batch_proof.json",
+    "fixtures/batch_request.json",
+    "fixtures/batch_verification.json",
+    "fixtures/treasury_limits.json",
+    "fixtures/treasury_limits_expected.json",
+    "fixtures/v4_multicurrency.json",
+    "fixtures/v4_multicurrency_expected.json",
+    "go/treasury/main.go",
+    "node/local_python.mjs",
+    "node/risk_v4.mjs",
+    "package.json",
+    "python/evidence_batch.py",
+    "python/risk_v4.py",
+    "python/treasury_v1.py",
+    "render_benchmark.py",
+    "typescript/treasury_v1.ts",
+    "verification/wheels.json",
+    "verify_examples.py"
+  ],
+  "schema_version": "1.0",
+  "scope": "Local synthetic examples and one benchmark run; no hosted endpoint, production integration, external connector, paid API or service SLA.",
+  "source_sha256": {
+    "benchmark.py": "ca3dc19d80ae64a475cac7932486ec9921b4a48e83d62d53e383a7ae69db5852",
+    "fastapi/app.py": "1cfe3d973c5ae4e48417fe2d9453c4b015e570651dc7581a470e2076b190babb",
+    "fastapi/check_adapter.py": "df1fcdb01450b6dea12fa5b400da301c7b5f4cc16692ec4ea427a904eb00ba59",
+    "fixtures/MANIFEST.json": "4823ba3c909b6fc73987b3de34bfc9e61fe2541917a5d3355c23e94b545ca7a5",
+    "fixtures/batch_bundle.json": "ca2dee2767d7043288999cefdb5674f5bbc7828c3ceaa7d602177d4839741bce",
+    "fixtures/batch_proof.json": "ec4d8db919a405d5712b9c1bcb6509b9796211d9aed32c86de0a68c32252c447",
+    "fixtures/batch_request.json": "c78c520c01e35dc19eeaf4b5eb450ac47b09c47c06d12c51936d38dc88c5e967",
+    "fixtures/batch_verification.json": "602407eb199f66344cf41c084b0f7f542de0f28aaeae3fcf9374a51ca22c4ad3",
+    "fixtures/treasury_limits.json": "2525e13ea28bae3866bfb7900388fcaa06744af6d95925a013e2d3e48c4d2b73",
+    "fixtures/treasury_limits_expected.json": "5c72cd46086f69490d37a3c52507f6c375aa94eb143ff64bff86071c9ac7c995",
+    "fixtures/v4_multicurrency.json": "f1d893f4de197c9b643589d6e87bc48c66c16fb84c5bf8554102e68bc2c57411",
+    "fixtures/v4_multicurrency_expected.json": "69916a1639ec71dfd50fb88cae6ac759796aa66ed0ce194355966d12bebff884",
+    "go/treasury/main.go": "69df9f05c246337290b0b88f2c614992bb1df20f96bd07e8b69ee2ace044a50c",
+    "node/local_python.mjs": "b925559d7b2d851316a9db54d65b922cc355737cc60eee2fc299ce232ccd2fef",
+    "node/risk_v4.mjs": "5ed6691ae7f0300128cab649f03ab4d642c6cf25edbc7271b768e6cd0b9ac1fe",
+    "package.json": "49695c31064d68d12648ad362e9e0b2a4b11db46c818b092277edff005d3f06d",
+    "python/evidence_batch.py": "be2d368c5eb8162fff5fc350364ed6e0f7164fc8ecae91d9bcce1065f20b5795",
+    "python/risk_v4.py": "79961ece7b4d0e8fe76eac29820cb4e8adbb18edbba6e77c717a533ae973bc33",
+    "python/treasury_v1.py": "0feb40aa9fbbeb46a3f2f35a1f9be655e224bea9586bd9047292cc15a0cdd99d",
+    "render_benchmark.py": "16aaa3d4a399859d64b70683836e2d5e6e82ebd257f1c657373a5a8e66ccb9a9",
+    "typescript/treasury_v1.ts": "5dd7bca037ab3dc604f6628566157633f91fff4cf518d529603d23fd39aa585b",
+    "verify_examples.py": "007ec2ab4c0ace6041ee070ef9e42ead9fac658fe4fa3945677c5c68205c853e"
+  },
+  "status": "PASS"
+}

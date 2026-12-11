@@ -1,0 +1,66 @@
+{
+  "schema_version": "4.0",
+  "as_of": "2026-12-10T12:00:00Z",
+  "base_currency": "USD",
+  "fx_as_of": "2026-12-10T11:59:00Z",
+  "max_fx_age_seconds": 300,
+  "fx_rates": {
+    "USD": "1",
+    "EUR": "1.2",
+    "GBP": "1.5"
+  },
+  "max_non_cash_weight": "0.4",
+  "sector_caps": {
+    "TECH": "0.5",
+    "INDUSTRIAL": "0.2"
+  },
+  "asset_class_caps": {
+    "equity": "0.6",
+    "bond": "0.2",
+    "cash": "0.3"
+  },
+  "accounts": [
+    {
+      "account_id": "A_US",
+      "positions": [
+        {
+          "position_id": "US_EQ",
+          "ticker": "ALPHA",
+          "currency": "USD",
+          "market_value": "100",
+          "sector": "TECH",
+          "asset_class": "equity"
+        },
+        {
+          "position_id": "US_CASH",
+          "ticker": "USD_CASH",
+          "currency": "USD",
+          "market_value": "40",
+          "sector": "CASH",
+          "asset_class": "cash"
+        }
+      ]
+    },
+    {
+      "account_id": "B_EU",
+      "positions": [
+        {
+          "position_id": "EU_EQ",
+          "ticker": "ALPHA",
+          "currency": "EUR",
+          "market_value": "90",
+          "sector": "TECH",
+          "asset_class": "equity"
+        },
+        {
+          "position_id": "UK_BOND",
+          "ticker": "BETA",
+          "currency": "GBP",
+          "market_value": "50",
+          "sector": "INDUSTRIAL",
+          "asset_class": "bond"
+        }
+      ]
+    }
+  ]
+}

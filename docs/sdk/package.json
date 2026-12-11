@@ -1,0 +1,10 @@
+{
+  "name": "prl-local-integration-examples",
+  "private": true,
+  "type": "module",
+  "description": "Fixed synthetic examples; no hosted or automatic external integration.",
+  "scripts": {
+    "risk": "node node/risk_v4.mjs",
+    "treasury": "node typescript/treasury_v1.ts"
+  }
+}

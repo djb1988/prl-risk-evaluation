@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prl-treasury-concentration"
+version = "0.1.0"
+description = "Exact caller-configured corporate treasury counterparty and group exposure limits"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+prl-treasury-concentration = "prl_treasury_concentration.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prl_treasury_concentration*"]
