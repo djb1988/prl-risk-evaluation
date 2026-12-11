@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "catalog_version": "14.0.1",
+  "status": "NONBINDING_PUBLISHED_OPTIONS_SUBJECT_TO_WRITTEN_AGREEMENT",
+  "currency": "USD",
+  "contact": "hello@portfoliorisklabs.com",
+  "options": [
+    {
+      "offer_id": "EVAL-14D",
+      "name": "Public technical evaluation",
+      "minimum_price_cents": 0,
+      "maximum_price_cents": 0,
+      "period": "14_day_review_target",
+      "scope": "Synthetic local technical review of one or both existing components; no production access or account connection.",
+      "deliverables": [
+        "Published evaluator, current evaluation wheel, JSON contracts, synthetic examples and a reproducibility checklist.",
+        "One customer-owned input/output fixture is scoped for a go/no-go fit decision."
+      ],
+      "support_hours": 0,
+      "support_period": null,
+      "support_scope": "Self-directed evaluation. A 14-day review target is a proposed process window, not a paid support or delivery promise."
+    },
+    {
+      "offer_id": "PILOT-MONTHLY",
+      "name": "Scoped monthly pilot",
+      "minimum_price_cents": 250000,
+      "maximum_price_cents": 250000,
+      "period": "one_month",
+      "scope": "One selected existing engine. Additional environments, integrations or live operations require a new scope.",
+      "deliverables": [
+        "One named component version for one organization, one application and one agreed evaluation deployment.",
+        "Up to ten agreed synthetic fixtures, a versioned input/output mapping and one acceptance summary.",
+        "Up to four hours of bounded asynchronous integration assistance during the month."
+      ],
+      "support_hours": 4,
+      "support_period": "one_month",
+      "support_scope": "Proposed business-day acknowledgement target only; no 24/7 support, custom feature promise or automatic renewal."
+    },
+    {
+      "offer_id": "OEM-SINGLE-ANNUAL",
+      "name": "Single-engine OEM license",
+      "minimum_price_cents": 2400000,
+      "maximum_price_cents": 2400000,
+      "period": "year",
+      "scope": "One engine: prl-risk-component or prl-fiduciary-evidence. No per-call LLM dependency or PRL-hosted API is included.",
+      "deliverables": [
+        "One selected existing engine with versioned wheel, documented Python/CLI/JSON interface, examples and component-specific verification tests.",
+        "Use by one legal entity in one named customer application; calculation outputs may be embedded in that application under the written license.",
+        "Twelve included support hours during the contract year and documented defect triage for the covered version."
+      ],
+      "support_hours": 12,
+      "support_period": "year",
+      "support_scope": "Hours do not roll over. New interfaces, data adapters, custom calculations or broad security audits are separately scoped."
+    },
+    {
+      "offer_id": "OEM-BUNDLE-ANNUAL",
+      "name": "Risk and evidence OEM bundle",
+      "minimum_price_cents": 3000000,
+      "maximum_price_cents": 3000000,
+      "period": "year",
+      "scope": "Only the two implemented components; treasury and pre-trade concepts are excluded.",
+      "deliverables": [
+        "Both existing versioned components: household concentration/gain-comparison engine and input/policy/output integrity envelope.",
+        "A shared synthetic integration example with component-specific tests and independently retained digest instructions.",
+        "Sixteen included support hours during the contract year for one legal entity and one named application."
+      ],
+      "support_hours": 16,
+      "support_period": "year",
+      "support_scope": "The bundle does not add regulatory certification, identity signatures, managed retention, market-data feeds or a hosted service."
+    },
+    {
+      "offer_id": "CUSTOM-SCOPED-WORK",
+      "name": "Custom integration or deterministic module work",
+      "minimum_price_cents": 750000,
+      "maximum_price_cents": 2500000,
+      "period": "scoped_project",
+      "scope": "A nonbinding $7,500\u2013$25,000 range; no specific build is accepted or promised by publishing the range.",
+      "deliverables": [
+        "One written specification, supported-input boundary and explicit excluded cases.",
+        "The agreed adapter, fixture set or deterministic calculation module, plus its component-specific tests and handoff instructions.",
+        "Up to two review rounds for the agreed acceptance fixtures; added requirements require a separately accepted change order."
+      ],
+      "support_hours": null,
+      "support_period": "project",
+      "support_scope": "Capacity, engineering hours and schedule are estimated after discovery and included in the fixed scope. No open-ended development or legal/compliance opinion is offered."
+    },
+    {
+      "offer_id": "SOURCE-NONEXCLUSIVE",
+      "name": "Nonexclusive internal source license",
+      "minimum_price_cents": 4500000,
+      "maximum_price_cents": 4500000,
+      "period": "one_time",
+      "scope": "Proposed perpetual internal use by one legal entity under a nonexclusive license. PRL retains ownership. No assignment, exclusivity, standalone source resale or sublicensing is included.",
+      "deliverables": [
+        "A manifest-limited snapshot of the two existing component source trees and their component-specific tests, schemas, examples, build recipes and technical documentation.",
+        "One reproducible package build and transfer checklist for the agreed supported environment.",
+        "Up to eight hours of asynchronous handoff assistance within thirty days of delivery."
+      ],
+      "support_hours": 8,
+      "support_period": "first_30_days",
+      "support_scope": "Future maintenance is optional and separately priced. No independent escrow service is included or represented as established."
+    },
+    {
+      "offer_id": "MAINTENANCE-OPTIONAL",
+      "name": "Optional annual source maintenance",
+      "minimum_price_cents": 600000,
+      "maximum_price_cents": 600000,
+      "period": "year",
+      "scope": "Available only for a cleared source-license agreement; no automatic enrollment or renewal.",
+      "deliverables": [
+        "Covered-version defect triage and access to available maintenance revisions of the licensed component snapshot.",
+        "Up to six support hours in the contract year, with a bounded issue list and written change notes."
+      ],
+      "support_hours": 6,
+      "support_period": "year",
+      "support_scope": "No new feature roadmap, production uptime, guaranteed fix deadline or open-ended support. A new major interface is separately scoped."
+    }
+  ],
+  "common_terms": [
+    "Prices are proposed in USD, excluding applicable taxes and agreed pass-through charges.",
+    "Scope, capacity, rights, payment timing and acceptance require a separate written agreement.",
+    "No automatic payment, renewal, production permission or ownership transfer occurs through this page.",
+    "The components run in the customer environment. Customer hosting, data permissions and operational controls remain with the customer."
+  ]
+}

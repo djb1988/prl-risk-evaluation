@@ -5,11 +5,13 @@
   let worker=null,timer=null,seq=0,pendingMode=null,lastROI=null;
   function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function receiptStatus(text,error=false){set('receipt-status',text);el('receipt-status').classList.toggle('error',error);}
+  function staleVerification(label,message){set('receipt-verdict',label);el('receipt-verdict').className='pill';set('receipt-verification','');receiptStatus(message);}
   function cancelPending(){if(pendingMode){seq++;done();receiptStatus('Inputs changed. Run this evidence operation again.');}}
   function canGenerate(){el('receipt-generate').disabled=!!pendingMode||!globalThis.PRL_CURRENT_EVALUATION;}
   function done(){clearTimeout(timer);if(worker)worker.terminate();worker=null;pendingMode=null;canGenerate();el('receipt-verify').disabled=false;el('receipt-alter').disabled=!el('receipt-json').value;}
   function operation(mode,payload){
     if(worker)worker.terminate();clearTimeout(timer);pendingMode=mode;canGenerate();el('receipt-verify').disabled=true;el('receipt-alter').disabled=true;
+    staleVerification(mode==='generate'?'Generating receipt…':'Verification in progress…',mode==='generate'?'Creating a receipt from the current calculation.':'Checking the current receipt and supplied fingerprints.');
     worker=new Worker('receipt-worker.js');const id=++seq;
     worker.onmessage=e=>{if(e.data.id!==seq)return;const data=e.data;done();if(data.status!=='OK'){receiptStatus(data.error,true);return;}
       if(mode==='generate'){
@@ -21,8 +23,8 @@
         set('receipt-verification',JSON.stringify(v,null,2));receiptStatus(v.valid?'The receipt is internally consistent and matches the digest you supplied. This does not authenticate its author or validate a suitability decision.':'Verification failed. Inspect the differences below; keep your original fingerprint unchanged.',!v.valid);
       }
     };
-    worker.onerror=()=>{done();receiptStatus('The evidence worker could not complete. Try the offline Python component.',true);};
-    worker.postMessage({id,mode,...payload});timer=setTimeout(()=>{seq++;done();receiptStatus('Stopped after 8 seconds. Use a smaller synthetic record or the offline component.',true);},8000);
+    worker.onerror=()=>{done();set('receipt-verdict','Verification unavailable');receiptStatus('The evidence worker could not complete. Try the offline Python component.',true);};
+    worker.postMessage({id,mode,...payload});timer=setTimeout(()=>{seq++;done();set('receipt-verdict','Operation timed out');receiptStatus('Stopped after 8 seconds. Use a smaller synthetic record or the offline component.',true);},8000);
   }
   el('receipt-issued').value=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
   el('receipt-generate').addEventListener('click',()=>{
@@ -37,11 +39,11 @@
     const raw=el('receipt-json').value;if(new TextEncoder().encode(raw).length>16777216){receiptStatus('Receipt exceeds the 16 MiB limit.',true);return;}
     operation('verify',{raw,options:{expected_sha256:el('receipt-anchor').value||null,expected_raw_sha256:el('receipt-exact').checked?(el('receipt-raw-anchor').value||null):null,require_anchor:true}});
   });
-  el('receipt-alter').addEventListener('click',()=>{try{const raw=el('receipt-json').value;if(new TextEncoder().encode(raw).length>262144)throw Error('For the interactive alteration example, use a receipt smaller than 256 KiB.');const r=JSON.parse(raw);r.payload.record_id=r.payload.record_id==='ALTERED'?'ALTERED-AGAIN':'ALTERED';el('receipt-json').value=JSON.stringify(r,null,2);set('receipt-verdict','Edited — verify again');el('receipt-verdict').className='pill';receiptStatus('The recorded label was changed. The saved fingerprint was preserved. Verify to detect the change.');}catch(e){receiptStatus(String(e.message||e),true);}});
-  el('receipt-json').addEventListener('input',()=>{cancelPending();set('receipt-verdict','Edited — verify again');el('receipt-verdict').className='pill';el('receipt-download').disabled=!el('receipt-json').value;});
+  el('receipt-alter').addEventListener('click',()=>{try{const raw=el('receipt-json').value;if(new TextEncoder().encode(raw).length>262144)throw Error('For the interactive alteration example, use a receipt smaller than 256 KiB.');const r=JSON.parse(raw);r.payload.record_id=r.payload.record_id==='ALTERED'?'ALTERED-AGAIN':'ALTERED';el('receipt-json').value=JSON.stringify(r,null,2);staleVerification('Edited — verify again','The recorded label was changed. The saved fingerprint was preserved. Verify to detect the change.');}catch(e){receiptStatus(String(e.message||e),true);}});
+  el('receipt-json').addEventListener('input',()=>{cancelPending();staleVerification('Edited — verify again','The receipt changed. Verify the current record against the saved fingerprint.');el('receipt-download').disabled=!el('receipt-json').value;});
   el('receipt-download').addEventListener('click',()=>{download('prl-evidence-receipt.json',el('receipt-json').value);});
   el('receipt-anchor-download').addEventListener('click',()=>{download('prl-evidence-fingerprints.json',JSON.stringify({schema_version:'1.0',expected_sha256:el('receipt-anchor').value||null,expected_raw_sha256:el('receipt-raw-anchor').value||null,scope:'Caller-retained fingerprints; no signer authentication or timestamp attestation.'},null,2)+'\n');});
-  for(const id of ['receipt-anchor','receipt-raw-anchor','receipt-exact'])el(id).addEventListener('input',()=>{cancelPending();set('receipt-verdict','Verification inputs changed — verify again');el('receipt-verdict').className='pill';});
+  for(const id of ['receipt-anchor','receipt-raw-anchor','receipt-exact'])el(id).addEventListener('input',()=>{cancelPending();staleVerification('Verification inputs changed — verify again','The expected fingerprint or verification option changed. Verify again before relying on a result.');});
   for(const id of ['receipt-record','receipt-actor','receipt-issued'])el(id).addEventListener('input',()=>{if(pendingMode==='generate')cancelPending();});
   document.addEventListener('prl-evaluation-complete',canGenerate);
   document.addEventListener('prl-evaluation-stale',()=>{if(pendingMode==='generate'){seq++;done();receiptStatus('Portfolio input changed during generation. Run the updated input and create a new receipt.',true);}canGenerate();});

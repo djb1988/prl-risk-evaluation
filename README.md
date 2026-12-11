@@ -14,6 +14,10 @@ All account categories and holding periods are caller declarations. This is a fi
 
 This repository contains only the technical evaluation surface and component source. No open-source license is supplied by this publication. Contact **hello@portfoliorisklabs.com** to discuss production, redistribution, OEM evaluation or licensing terms. No commercial demand, valuation or ownership clearance is established by a public artifact.
 
+## Product and scoped-work options
+
+[Proposed commercial options](https://djb1988.github.io/prl-risk-evaluation/commercial-options.html) cover evaluation, OEM licensing, integration projects and a nonexclusive internal component-source license. Prices are nonbinding and subject to scope, capacity, rights review and a written agreement.
+
 ## Evidence component 0.1.0
 
 The [separate evidence package](evidence-component/README.md) binds original JSON documents and declared record metadata to reproducible SHA-256 fingerprints. [Download its wheel](docs/downloads/prl_fiduciary_evidence-0.1.0-py3-none-any.whl). It verifies internal consistency and equality to a caller-retained fingerprint, not author authenticity, trusted time, legal compliance or suitability. An attacker can regenerate an unanchored record. The browser demonstrates alteration detection with a retained reference and an optional exact serialized-byte check.
