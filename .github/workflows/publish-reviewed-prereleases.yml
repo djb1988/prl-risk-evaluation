@@ -1,0 +1,468 @@
+name: Publish reviewed evaluation prereleases
+'on':
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-reviewed-prereleases.yml']
+  workflow_dispatch: {}
+permissions: {}
+concurrency:
+  group: reviewed-evaluation-prereleases-v151
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'djb1988/prl-risk-evaluation' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Prepare reviewed publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "${RUNNER_TEMP}/reviewed-prerelease-publisher.py" <<'PY_RELEASE_PART_1'
+          """One reviewed public release batch; no retries of a mutating request."""
+          from __future__ import annotations
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import stat
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from dataclasses import dataclass
+          from datetime import datetime
+          from typing import Any
+          
+          REPOSITORY = 'djb1988/prl-risk-evaluation'
+          PRODUCT_COMMIT = '7692b6819cfed55fa77f802367113ac992bb1944'
+          PRODUCT_TREE = '0a1bed306894f507e1f3d25749d4f69bfc78ac96'
+          PRODUCT_FILE_COUNT = 145
+          WORKFLOW_PATH = '.github/workflows/publish-reviewed-prereleases.yml'
+          API_VERSION = '2026-03-10'
+          MAX_BYTES = 2 * 1024 * 1024
+          MAX_REQUESTS = 64
+          MAX_SECONDS = 420
+          SHA = re.compile(r'[0-9a-f]{40}\Z')
+          PREFIX = '/repos/' + REPOSITORY
+          
+          @dataclass(frozen=True)
+          class Release:
+              tag: str
+              name: str
+              wheel: str
+              size: int
+              git_sha: str
+              sha256: str
+              feature: str
+              evidence: str
+          
+          RELEASES = (
+              Release('prl-risk-component-v0.4.0', 'PRL Risk Component v0.4.0 — evaluation prerelease',
+                      'prl_risk_component-0.4.0-py3-none-any.whl', 23511,
+                      '4ad6082e40bfe903bf103fb3bbfaaed90d20b6fd',
+                      'ed73bdd629413814f6bb6c967691487bb55a2e27dcf14fd6a20655610a49332c',
+                      'Caller-supplied FX normalization and configurable sector and asset-class exposure caps.',
+                      'prl_risk_component-0.4.0.json'),
+              Release('prl-fiduciary-evidence-v0.2.0', 'PRL Fiduciary Evidence v0.2.0 — evaluation prerelease',
+                      'prl_fiduciary_evidence-0.2.0-py3-none-any.whl', 12728,
+                      'ffcd56882d15cbe2f774c1a100c7770ff15fb81e',
+                      '5b6e425579ba3755b31c08d3cd640ec513b34047d5206401557595ed5ed0b7d8',
+                      'Deterministic batch evidence bundles, inclusion proofs, and tamper checks.',
+                      'prl_fiduciary_evidence-0.2.0.json'),
+              Release('prl-treasury-concentration-v0.1.0', 'PRL Treasury Concentration v0.1.0 — evaluation prerelease',
+                      'prl_treasury_concentration-0.1.0-py3-none-any.whl', 6246,
+                      'de6939bcc88329e3f764a4077c76ce28a0984a96',
+                      'bda13f61fba65235b323c4ee6bcdee906c0586d8e1b8f8d1ebddffb54ebd8ce4',
+                      'Exact-arithmetic checks of configured bank and counterparty exposure limits.',
+                      'prl_treasury_concentration-0.1.0.json'),
+          )
+          
+          class Hold(Exception):
+              """A fixed public reason code; never include a response body or credentials."""
+          
+          
+          def require(condition: bool, code: str) -> None:
+              if not condition:
+                  raise Hold(code)
+          
+          
+          def valid_sha(value: Any) -> bool:
+              return isinstance(value, str) and SHA.fullmatch(value) is not None
+          
+          
+          def json_document(raw: bytes) -> Any:
+              require(len(raw) <= MAX_BYTES, 'json_size_limit')
+              def pairs(items):
+                  result = {}
+                  for key, value in items:
+                      require(key not in result, 'duplicate_json_key')
+                      result[key] = value
+                  return result
+              def constant(_):
+                  raise Hold('nonfinite_json_number')
+              try:
+                  return json.loads(raw.decode('utf-8'), object_pairs_hook=pairs, parse_constant=constant)
+              except (ValueError, UnicodeError, RecursionError):
+                  raise Hold('invalid_json') from None
+          
+          
+          def body(spec: Release) -> str:
+              pinned = f'https://raw.githubusercontent.com/{REPOSITORY}/{PRODUCT_COMMIT}/docs/'
+              return (
+                  f'Evaluation prerelease. {spec.feature}\n\n'
+                  f'- [Download {spec.wheel}]({pinned}downloads/{spec.wheel})\n'
+                  f'- SHA-256: `{spec.sha256}`\n'
+                  f'- [Pinned verification receipt]({pinned}evidence/{spec.evidence})\n'
+                  f'- Product source commit: `{PRODUCT_COMMIT}`.\n\n'
+                  'The release tag includes only the publication workflow addition; all 145 product '
+                  'files must match the pinned source. Deterministic evaluation checks do not constitute '
+                  'independent financial or regulatory validation, certification, or an SLA.\n'
+              )
+          
+          
+          def payload(spec: Release, target: str) -> dict:
+              return dict(tag_name=spec.tag, target_commitish=target, name=spec.name,
+                          body=body(spec), draft=False, prerelease=True,
+                          make_latest='false', generate_release_notes=False)
+          
+          
+          @dataclass(frozen=True)
+          class Scope:
+              target: str
+              create_once: bool
+              event: str
+              attempt: int
+          
+              @classmethod
+              def from_environment(cls, env: dict, event: dict) -> 'Scope':
+                  require(env.get('GITHUB_ACTIONS') == 'true', 'actions_only')
+                  require(env.get('GITHUB_REPOSITORY') == REPOSITORY, 'wrong_repository')
+                  require(env.get('GITHUB_REF') == 'refs/heads/main', 'wrong_branch')
+                  require(env.get('GITHUB_WORKFLOW_REF') == f'{REPOSITORY}/{WORKFLOW_PATH}@refs/heads/main',
+                          'wrong_workflow_ref')
+                  target = env.get('GITHUB_SHA')
+                  require(valid_sha(target) and env.get('GITHUB_WORKFLOW_SHA') == target, 'wrong_workflow_commit')
+                  attempt = env.get('GITHUB_RUN_ATTEMPT', '')
+                  require(isinstance(attempt, str) and re.fullmatch(r'[1-9][0-9]{0,5}', attempt) is not None,
+                          'invalid_run_attempt')
+                  name = env.get('GITHUB_EVENT_NAME')
+                  require(name in ('push', 'workflow_dispatch'), 'wrong_event')
+                  require(isinstance(event, dict), 'invalid_event')
+                  repo = event.get('repository', {})
+                  require(isinstance(repo, dict) and repo.get('full_name') == REPOSITORY
+                          and repo.get('private') is False and repo.get('default_branch') == 'main', 'wrong_event_repository')
+                  if name == 'push':
+                      require(event.get('ref') == 'refs/heads/main' and event.get('before') == PRODUCT_COMMIT
+                              and event.get('after') == target and event.get('forced') is False
+                              and event.get('deleted') is False, 'unapproved_push')
+                  else:
+                      require(event.get('inputs') in (None, {}), 'manual_inputs_forbidden')
+                  return cls(target, name == 'push' and attempt == '1', name, int(attempt))
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise Hold('http_redirect_refused')
+          
+          
+          class GitHubAPI:
+              """Fixed-host, bounded transport. A POST is never retried by this client."""
+              def __init__(self, token: str, scope: Scope):
+                  require(isinstance(token, str) and 1 <= len(token) <= 4096
+                          and token.isascii() and '\r' not in token and '\n' not in token, 'missing_or_invalid_job_token')
+                  self.token, self.scope = token, scope
+                  self.calls, self.started = 0, time.monotonic()
+                  self.posted_tags = set()
+                  self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+          
+              def _request(self, method: str, path: str, data=None, missing_ok=False):
+                  tags = '|'.join(re.escape(x.tag) for x in RELEASES)
+                  allowed = (path == PREFIX or path == PREFIX + '/git/ref/heads/main'
+                             or re.fullmatch(re.escape(PREFIX) + r'/git/(?:commits|blobs|tags)/[0-9a-f]{40}', path)
+                             or re.fullmatch(re.escape(PREFIX) + r'/git/trees/[0-9a-f]{40}\?recursive=1', path)
+                             or re.fullmatch(re.escape(PREFIX) + r'/releases\?per_page=100&page=[1-3]', path)
+                             or re.fullmatch(re.escape(PREFIX) + r'/(?:releases/tags|git/ref/tags)/(?:' + tags + ')', path))
+                  if method == 'POST':
+                      require(self.scope.create_once and path == PREFIX + '/releases', 'mutation_outside_scope')
+                      require(isinstance(data, dict) and data.get('draft') is False and data.get('prerelease') is True
+                              and data.get('generate_release_notes') is False
+                              and any(data == payload(spec, self.scope.target) for spec in RELEASES), 'unapproved_release_payload')
+                      require(data['tag_name'] not in self.posted_tags, 'post_retry_forbidden')
+                      self.posted_tags.add(data['tag_name'])
+                  else:
+                      require(method == 'GET' and bool(allowed) and data is None, 'request_outside_scope')
+                  require(self.calls < MAX_REQUESTS and time.monotonic() - self.started < MAX_SECONDS, 'request_budget_exhausted')
+                  self.calls += 1
+                  raw = None if data is None else json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()
+                  req = urllib.request.Request('https://api.github.com' + path, data=raw, method=method, headers={
+                      'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + self.token,
+                      'X-GitHub-Api-Version': API_VERSION, 'User-Agent': 'reviewed-prerelease-publication',
+                      'Content-Type': 'application/json'})
+                  try:
+                      with self.opener.open(req, timeout=8) as response:
+                          require(response.status == (201 if method == 'POST' else 200), 'unexpected_http_status')
+                          raw = response.read(MAX_BYTES + 1)
+                      return json_document(raw)
+                  except urllib.error.HTTPError as error:
+                      code = error.code
+                      error.close()
+                      if method == 'GET' and missing_ok and code == 404:
+                          return None
+                      raise Hold(f'http_{code}') from None
+                  except (urllib.error.URLError, TimeoutError, OSError):
+                      raise Hold('transport_uncertain' if method == 'POST' else 'transport_unavailable') from None
+          
+              def get(self, path: str, missing_ok=False):
+                  return self._request('GET', PREFIX + path, missing_ok=missing_ok)
+          
+              def create(self, data: dict):
+                  return self._request('POST', PREFIX + '/releases', data=data)
+          
+          
+          def object_document(value: Any, code: str) -> dict:
+              require(isinstance(value, dict), code)
+              return value
+          
+          
+          def main_ref(api, target: str) -> None:
+              ref = object_document(api.get('/git/ref/heads/main'), 'invalid_main_ref')
+              require(ref.get('ref') == 'refs/heads/main' and isinstance(ref.get('object'), dict)
+                      and ref['object'].get('type') == 'commit' and ref['object'].get('sha') == target, 'main_has_moved')
+          
+          
+          def tree(api, sha: str) -> tuple[dict, set]:
+              doc = object_document(api.get('/git/trees/' + sha + '?recursive=1'), 'invalid_tree')
+              rows = doc.get('tree')
+              require(doc.get('sha') == sha and doc.get('truncated') is False and isinstance(rows, list)
+                      and len(rows) <= 512, 'unbounded_or_wrong_tree')
+              blobs, dirs, seen = {}, set(), set()
+              for row in rows:
+                  require(isinstance(row, dict), 'invalid_tree_entry')
+                  path = row.get('path')
+                  require(isinstance(path, str) and 0 < len(path) <= 512 and path.isascii()
+                          and all(32 <= ord(c) < 127 for c in path) and '\\' not in path
+                          and not any(p in ('', '.', '..') for p in path.split('/'))
+                          and path not in seen and valid_sha(row.get('sha')), 'invalid_tree_path_or_sha')
+                  seen.add(path)
+                  if row.get('type') == 'tree':
+                      require(row.get('mode') == '040000', 'invalid_directory_mode')
+                      dirs.add(path)
+                  else:
+                      require(row.get('type') == 'blob' and row.get('mode') == '100644'
+                              and type(row.get('size')) is int and 0 <= row['size'] <= MAX_BYTES, 'unsupported_tree_entry')
+                      blobs[path] = (row['mode'], row['sha'], row['size'])
+              return blobs, dirs
+          
+          
+          def blob_bytes(api, sha: str, size: int) -> bytes:
+              doc = object_document(api.get('/git/blobs/' + sha), 'invalid_blob')
+              require(doc.get('sha') == sha and type(doc.get('size')) is int and doc['size'] == size
+                      and doc.get('encoding') == 'base64' and isinstance(doc.get('content'), str), 'wrong_blob_metadata')
+              try:
+                  raw = base64.b64decode(doc['content'].replace('\n', '').replace('\r', ''), validate=True)
+              except (ValueError, UnicodeError):
+                  raise Hold('invalid_blob_encoding') from None
+              require(len(raw) == size and hashlib.sha1(b'blob ' + str(size).encode() + b'\0' + raw).hexdigest() == sha,
+                      'blob_identity_mismatch')
+              return raw
+          
+          
+          def provenance(api, scope: Scope) -> dict:
+              repo = object_document(api.get(''), 'invalid_repository')
+              require(repo.get('full_name') == REPOSITORY and repo.get('private') is False
+                      and repo.get('default_branch') == 'main' and repo.get('archived') is False
+                      and repo.get('disabled') is False, 'repository_not_approved_public_main')
+              main_ref(api, scope.target)
+              base = object_document(api.get('/git/commits/' + PRODUCT_COMMIT), 'invalid_base_commit')
+              require(base.get('sha') == PRODUCT_COMMIT and isinstance(base.get('tree'), dict)
+                      and base['tree'].get('sha') == PRODUCT_TREE, 'wrong_product_commit')
+              current = object_document(api.get('/git/commits/' + scope.target), 'invalid_publication_commit')
+              current_tree = object_document(current.get('tree'), 'invalid_publication_tree').get('sha')
+              parents = current.get('parents')
+              require(current.get('sha') == scope.target and isinstance(parents, list) and len(parents) == 1
+                      and isinstance(parents[0], dict) and parents[0].get('sha') == PRODUCT_COMMIT
+                      and valid_sha(current_tree), 'publication_must_be_direct_child')
+              old, old_dirs = tree(api, PRODUCT_TREE)
+              new, new_dirs = tree(api, current_tree)
+              require(len(old) == PRODUCT_FILE_COUNT and WORKFLOW_PATH not in old
+                      and set(new) == set(old) | {WORKFLOW_PATH}
+                      and all(new[path] == value for path, value in old.items())
+                      and new_dirs == old_dirs | {'.github', '.github/workflows'}, 'product_tree_mismatch')
+              workflow = new[WORKFLOW_PATH]
+              require(0 < workflow[2] <= 128 * 1024, 'workflow_size_limit')
+              workflow_raw = blob_bytes(api, workflow[1], workflow[2])
+              wheels = []
+              for spec in RELEASES:
+                  require(old.get('docs/downloads/' + spec.wheel) == ('100644', spec.git_sha, spec.size), 'unapproved_wheel_in_tree')
+                  raw = blob_bytes(api, spec.git_sha, spec.size)
+                  require(hashlib.sha256(raw).hexdigest() == spec.sha256, 'wheel_sha256_mismatch')
+                  wheels.append(dict(file=spec.wheel, sha256=spec.sha256, git_blob_sha=spec.git_sha, bytes=spec.size))
+              return dict(product_commit=PRODUCT_COMMIT, product_tree=PRODUCT_TREE,
+                          product_files_verified=PRODUCT_FILE_COUNT, publication_commit=scope.target,
+                          publication_tree=current_tree, workflow_git_blob_sha=workflow[1],
+                          workflow_sha256=hashlib.sha256(workflow_raw).hexdigest(), wheels=wheels)
+          
+          
+          def release_inventory(api) -> dict:
+              found = {}
+              wanted = {s.tag for s in RELEASES}
+              for page in range(1, 4):
+                  rows = api.get(f'/releases?per_page=100&page={page}')
+                  require(isinstance(rows, list) and len(rows) <= 100, 'invalid_release_inventory')
+                  for row in rows:
+                      require(isinstance(row, dict) and isinstance(row.get('tag_name'), str), 'invalid_release_inventory_row')
+                      if row['tag_name'] in wanted:
+                          require(row['tag_name'] not in found, 'duplicate_existing_release')
+                          found[row['tag_name']] = row
+                  if len(rows) < 100:
+                      return found
+              raise Hold('release_inventory_pagination_limit')
+          
+          
+          def tag_readback(api, spec: Release, ref: dict, target: str) -> dict:
+              require(ref.get('ref') == 'refs/tags/' + spec.tag, 'wrong_tag_ref')
+              obj = object_document(ref.get('object'), 'invalid_tag_object')
+              original_sha, original_type = obj.get('sha'), obj.get('type')
+              depth, seen = 0, set()
+              while obj.get('type') == 'tag':
+                  sha = obj.get('sha')
+                  require(valid_sha(sha) and sha not in seen and depth < 3, 'invalid_or_cyclic_annotated_tag')
+                  seen.add(sha)
+                  annotation = object_document(api.get('/git/tags/' + sha), 'invalid_annotated_tag')
+                  require(annotation.get('sha') == sha and (depth != 0 or annotation.get('tag') == spec.tag), 'wrong_annotated_tag')
+                  obj = object_document(annotation.get('object'), 'invalid_annotated_target')
+                  depth += 1
+              require(valid_sha(original_sha) and obj.get('type') == 'commit' and obj.get('sha') == target, 'tag_target_mismatch')
+          PY_RELEASE_PART_1
+      - name: Publish once and verify actual tags
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cat >> "${RUNNER_TEMP}/reviewed-prerelease-publisher.py" <<'PY_RELEASE_PART_2'
+              return dict(ref_sha=original_sha, ref_object_type=original_type, peeled_commit_sha=obj['sha'], annotation_depth=depth)
+          
+          
+          def validate_release(doc: dict, spec: Release, target: str) -> None:
+              expected = payload(spec, target)
+              require(all(doc.get(key) == expected[key] for key in ('tag_name', 'target_commitish', 'name', 'body'))
+                      and doc.get('draft') is False and doc.get('prerelease') is True
+                      and type(doc.get('id')) is int and doc['id'] > 0
+                      and doc.get('html_url') == f'https://github.com/{REPOSITORY}/releases/tag/{spec.tag}', 'existing_release_mismatch')
+              stamp = doc.get('published_at')
+              try:
+                  parsed = datetime.fromisoformat(stamp.replace('Z', '+00:00')) if isinstance(stamp, str) and len(stamp) <= 64 else None
+              except ValueError:
+                  parsed = None
+              require(parsed is not None and parsed.tzinfo is not None, 'release_not_published')
+          
+          
+          def inspect_release(api, spec: Release, scope: Scope, inventory=None) -> dict | None:
+              release = api.get('/releases/tags/' + spec.tag, missing_ok=True)
+              ref = api.get('/git/ref/tags/' + spec.tag, missing_ok=True)
+              if inventory is not None:
+                  listed = inventory.get(spec.tag)
+                  if listed is not None:
+                      validate_release(listed, spec, scope.target)
+                      require(isinstance(release, dict) and release.get('id') == listed.get('id'), 'release_inventory_inconsistent')
+                  else:
+                      require(release is None, 'release_inventory_inconsistent')
+              if release is None and ref is None:
+                  return None
+              require(isinstance(release, dict) and isinstance(ref, dict), 'partial_existing_release_or_tag')
+              validate_release(release, spec, scope.target)
+              tag = tag_readback(api, spec, ref, scope.target)
+              return dict(tag=spec.tag, release_id=release['id'], html_url=release['html_url'],
+                          prerelease_verified=True, draft_verified=False, published_at=release['published_at'], **tag)
+          
+          
+          def publish(api, scope: Scope, pause=time.sleep) -> dict:
+              receipt = dict(schema_version=1, repository=REPOSITORY, status='held',
+                             mode='create_once' if scope.create_once else 'reconcile_only', event=scope.event,
+                             run_attempt=scope.attempt, post_attempts=0, releases=[],
+                             latest_policy='make_latest=false requested; prerelease=true read back',
+                             assets='Pinned wheel links only; no release asset uploads')
+              try:
+                  receipt['provenance'] = provenance(api, scope)
+                  inventory = release_inventory(api)
+                  inspected = {spec.tag: inspect_release(api, spec, scope, inventory) for spec in RELEASES}
+                  for spec in RELEASES:
+                      if inspected[spec.tag] is not None:
+                          receipt['releases'].append(dict(action='existing_verified', **inspected[spec.tag]))
+                  missing = [spec for spec in RELEASES if inspected[spec.tag] is None]
+                  if missing:
+                      require(scope.create_once, 'missing_release_reconciliation_only')
+                  for spec in missing:
+                      # A second authenticated inventory catches draft changes before this mutation.
+                      inventory = release_inventory(api)
+                      current = inspect_release(api, spec, scope, inventory)
+                      if current is not None:
+                          receipt['releases'].append(dict(action='existing_verified', **current))
+                          continue
+                      main_ref(api, scope.target)
+                      receipt['post_attempts'] += 1
+                      receipt['in_flight_tag'] = spec.tag
+                      uncertain = False
+                      post_reason = 'accepted'
+                      try:
+                          result = api.create(payload(spec, scope.target))
+                          validate_release(object_document(result, 'invalid_create_response'), spec, scope.target)
+                      except Hold as error:
+                          uncertain = True
+                          post_reason = str(error)
+                          receipt['uncertain_post'] = dict(tag=spec.tag, reason=post_reason)
+                      # A successful HTTP response is insufficient. Read the published release AND actual ref.
+                      verified, reason = None, 'post_result_not_verified'
+                      for read_attempt in range(3):
+                          try:
+                              verified = inspect_release(api, spec, scope)
+                              if verified is not None:
+                                  break
+                          except Hold as error:
+                              reason = str(error)
+                              if reason not in ('partial_existing_release_or_tag', 'transport_unavailable', 'http_500', 'http_502', 'http_503', 'http_504'):
+                                  raise
+                          if read_attempt < 2:
+                              pause(1)
+                      require(verified is not None, 'post_uncertain_hold_no_resend_' + reason)
+                      receipt['releases'].append(dict(action='created_readback_verified' if not uncertain else 'uncertain_post_reconciled',
+                                                      post_response=post_reason, **verified))
+                      del receipt['in_flight_tag']
+                  require(len(receipt['releases']) == len(RELEASES), 'incomplete_batch')
+                  receipt['status'] = 'verified'
+              except Hold as error:
+                  receipt['reason'] = str(error)
+              return receipt
+          
+          
+          def main() -> int:
+              try:
+                  path = os.environ.get('GITHUB_EVENT_PATH', '')
+                  require(os.path.isabs(path), 'missing_event_path')
+                  fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0))
+                  with os.fdopen(fd, 'rb') as event_file:
+                      require(stat.S_ISREG(os.fstat(event_file.fileno()).st_mode), 'event_not_regular_file')
+                      event = json_document(event_file.read(MAX_BYTES + 1))
+                  scope = Scope.from_environment(dict(os.environ), event)
+                  api = GitHubAPI(os.environ.get('GITHUB_TOKEN', ''), scope)
+                  receipt = publish(api, scope)
+                  receipt['http_requests'] = api.calls
+              except Hold as error:
+                  receipt = dict(schema_version=1, repository=REPOSITORY, status='held', reason=str(error))
+              except Exception:
+                  # Deliberately omit exception data, local paths, environment, and provider response bodies.
+                  receipt = dict(schema_version=1, repository=REPOSITORY, status='held', reason='unexpected_local_failure_no_resend')
+              print('PUBLIC_RELEASE_RECEIPT=' + json.dumps(receipt, sort_keys=True, ensure_ascii=False))
+              return 0 if receipt['status'] == 'verified' else 1
+          
+          if __name__ == '__main__':
+              sys.exit(main())
+          PY_RELEASE_PART_2
+          python3 -I "${RUNNER_TEMP}/reviewed-prerelease-publisher.py"
