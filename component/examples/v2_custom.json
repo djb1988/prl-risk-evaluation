@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0",
+  "holdings": [
+    {"ticker": "A", "shares": 6, "price": 1, "asset_class": "equity"},
+    {"ticker": "B", "shares": 3, "price": 1, "asset_class": "bond"},
+    {"ticker": "USD", "shares": 1, "price": 1, "asset_class": "cash"}
+  ],
+  "stress": {
+    "mode": "custom",
+    "name": "Exact binary fractions",
+    "shocks": [
+      {"ticker": "A", "shock": -0.5},
+      {"ticker": "B", "shock": 0.25},
+      {"ticker": "USD", "shock": 0}
+    ]
+  },
+  "limits": {"max_hhi": 0.45, "max_top1_weight": 0.6, "max_top5_weight": 1},
+  "rebalance": {"max_non_cash_weight": 0.25}
+}

@@ -1,0 +1,72 @@
+{
+  "build_input_sha256": {
+    "prl_risk_component/__init__.py": "e687041cd263503225afdecd4b5b0308b8a044b0318fd9822e8d283dc0dc8a68",
+    "prl_risk_component/__main__.py": "97a661e1bc419e1cd5cc4188dad303088ef6406dd8124b26e91a666bf9edf471",
+    "prl_risk_component/_core.py": "fd49863e6ff939834351457f00c615178a703b11c5c8ffc9f789426f69cb0f02",
+    "prl_risk_component/concentration.py": "9af642b44d9877d2a5448d5077ae90f9bac7fe4946e54c89176ff92b778a8e27",
+    "prl_risk_component/contract.py": "666343de0fd728cdbff29834f18014d15da0d29bdb720c440a7914646c876166",
+    "prl_risk_component/household.py": "0b448cc4b9cff6415f9f2e4c369b34839ce6b13b4f5460cacdf0ace85021d962",
+    "prl_risk_component/rebalance.py": "c4b82e0c24a708f8f872deb0ed8e3edb690e2617c9846763b3ea3171645ae84f",
+    "prl_risk_component/stress.py": "c8083ebc0522b6ff09b64708e8a9ee57a16ac6894d5e688a4212906a29c1b2a7",
+    "prl_risk_component/v2.py": "d64b84e9b3ae8b627ce60514bde914781718059d040ae2d956cf22c04354509f",
+    "prl_risk_component/v3.py": "5e81309bd03a4f5c8df05a114be821999287d6eb4a63e963ded87ec8e93c26d6",
+    "pyproject.toml": "692f37cb0a9727a92dbc045e504401bedad98affa11a5e1c9e3046d0207d547d"
+  },
+  "build_manifest": {
+    "build_input_sha256": {
+      "prl_risk_component/__init__.py": "e687041cd263503225afdecd4b5b0308b8a044b0318fd9822e8d283dc0dc8a68",
+      "prl_risk_component/__main__.py": "97a661e1bc419e1cd5cc4188dad303088ef6406dd8124b26e91a666bf9edf471",
+      "prl_risk_component/_core.py": "fd49863e6ff939834351457f00c615178a703b11c5c8ffc9f789426f69cb0f02",
+      "prl_risk_component/concentration.py": "9af642b44d9877d2a5448d5077ae90f9bac7fe4946e54c89176ff92b778a8e27",
+      "prl_risk_component/contract.py": "666343de0fd728cdbff29834f18014d15da0d29bdb720c440a7914646c876166",
+      "prl_risk_component/household.py": "0b448cc4b9cff6415f9f2e4c369b34839ce6b13b4f5460cacdf0ace85021d962",
+      "prl_risk_component/rebalance.py": "c4b82e0c24a708f8f872deb0ed8e3edb690e2617c9846763b3ea3171645ae84f",
+      "prl_risk_component/stress.py": "c8083ebc0522b6ff09b64708e8a9ee57a16ac6894d5e688a4212906a29c1b2a7",
+      "prl_risk_component/v2.py": "d64b84e9b3ae8b627ce60514bde914781718059d040ae2d956cf22c04354509f",
+      "prl_risk_component/v3.py": "5e81309bd03a4f5c8df05a114be821999287d6eb4a63e963ded87ec8e93c26d6",
+      "pyproject.toml": "692f37cb0a9727a92dbc045e504401bedad98affa11a5e1c9e3046d0207d547d"
+    },
+    "build_recipe_sha256": "351da0171739cb3b529f12d49cbb9dfa029761efe8c53cc60a3b796a381e86be",
+    "build_tools": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    },
+    "python_version": "3.12.16",
+    "pythonhashseed": "0",
+    "schema_version": 1,
+    "source_date_epoch": 315532800
+  },
+  "build_manifest_sha256": "0b0e2b1769d93909929672a1d196f1e24a4e0a70e3be185d32bca7244807b5e2",
+  "build_policy": "isolated pip config; no cache/index/dependencies/build isolation; verified disposable source tree",
+  "build_recipe_sha256": "351da0171739cb3b529f12d49cbb9dfa029761efe8c53cc60a3b796a381e86be",
+  "build_tools": {
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "package_version": "0.3.0",
+  "projection": "Technical fields retained from the actual build receipt; local absolute paths and tool chatter omitted.",
+  "python_version": "3.12.16",
+  "pythonhashseed": "0",
+  "reproducibility_scope": "Identical source, Python and build-tool versions; fixed ZIP timestamp and Python hash seed.",
+  "runtime_requires_dist": [],
+  "source_date_epoch": 315532800,
+  "source_receipt_sha256": "cafcb853a8e52645e88ea9d1f663bb1f706bf46d8c9d264b45f8baf79650f248",
+  "status": "OK",
+  "wheel_bytes": 19248,
+  "wheel_filename": "prl_risk_component-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4",
+  "wheel_source_sha256": {
+    "prl_risk_component/__init__.py": "e687041cd263503225afdecd4b5b0308b8a044b0318fd9822e8d283dc0dc8a68",
+    "prl_risk_component/__main__.py": "97a661e1bc419e1cd5cc4188dad303088ef6406dd8124b26e91a666bf9edf471",
+    "prl_risk_component/_core.py": "fd49863e6ff939834351457f00c615178a703b11c5c8ffc9f789426f69cb0f02",
+    "prl_risk_component/concentration.py": "9af642b44d9877d2a5448d5077ae90f9bac7fe4946e54c89176ff92b778a8e27",
+    "prl_risk_component/contract.py": "666343de0fd728cdbff29834f18014d15da0d29bdb720c440a7914646c876166",
+    "prl_risk_component/household.py": "0b448cc4b9cff6415f9f2e4c369b34839ce6b13b4f5460cacdf0ace85021d962",
+    "prl_risk_component/rebalance.py": "c4b82e0c24a708f8f872deb0ed8e3edb690e2617c9846763b3ea3171645ae84f",
+    "prl_risk_component/stress.py": "c8083ebc0522b6ff09b64708e8a9ee57a16ac6894d5e688a4212906a29c1b2a7",
+    "prl_risk_component/v2.py": "d64b84e9b3ae8b627ce60514bde914781718059d040ae2d956cf22c04354509f",
+    "prl_risk_component/v3.py": "5e81309bd03a4f5c8df05a114be821999287d6eb4a63e963ded87ec8e93c26d6"
+  }
+}

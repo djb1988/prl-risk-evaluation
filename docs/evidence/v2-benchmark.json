@@ -1,0 +1,99 @@
+{
+  "api_latency_ms": {
+    "max": 90.982564,
+    "median": 49.3058,
+    "min": 47.18879,
+    "p95_nearest_rank": 90.376171,
+    "sample_count": 25,
+    "samples": [
+      50.948733,
+      52.159166,
+      90.982564,
+      90.376171,
+      58.362634,
+      48.4657,
+      48.702014,
+      48.144036,
+      49.94505,
+      50.528436,
+      51.383625,
+      49.323006,
+      49.956524,
+      48.711591,
+      48.52059,
+      47.637665,
+      47.851391,
+      49.3058,
+      49.067976,
+      49.818285,
+      49.646505,
+      47.599335,
+      48.120583,
+      47.18879,
+      47.598794
+    ]
+  },
+  "cli_latency_ms": {
+    "max": 153.198858,
+    "median": 142.100337,
+    "min": 136.935063,
+    "p95_nearest_rank": 153.198858,
+    "sample_count": 5,
+    "samples": [
+      142.100337,
+      153.198858,
+      143.313996,
+      137.039899,
+      136.935063
+    ]
+  },
+  "correctness": "exact_integer_notional_and_independent_equal_weight_oracles_passed",
+  "environment": {
+    "implementation": "CPython",
+    "logical_cpus": 9,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "timer": "perf_counter_ns"
+  },
+  "fixture": "equal_positive_equities_illustrative_minus45pct_all_positions_sell_half_to_cash",
+  "input_bytes": 660212,
+  "kind": "synthetic_local_measurement_not_service_level_or_competitor_comparison",
+  "measurement_scope": [
+    "API: validated pre-parsed request through result construction; excludes import, parsing and serialization.",
+    "CLI: new interpreter, strict JSON parsing, API, serialization and local subprocess pipes.",
+    "Memory: tracemalloc peak for parsing, API and serialization; excludes pre-existing raw bytes and interpreter/RSS overhead.",
+    "Separate memory runs are not latency samples; no network, market data, historical calibration or buyer workflow timing.",
+    "Shared Linux execution host; timings are observations, not throughput guarantees or Windows measurements."
+  ],
+  "output_bytes": 3563366,
+  "output_sha256": "5246559aa854a502cc0d5f00c398ab6585fbd6311384b5e507a08c7751bddb42",
+  "package_version": "0.2.0",
+  "positions": 10000,
+  "python_traced_peak_bytes": {
+    "max": 18239012,
+    "median": 18239012,
+    "min": 18239012,
+    "p95_nearest_rank": 18239012,
+    "sample_count": 3,
+    "samples": [
+      18239012,
+      18239012,
+      18239012
+    ]
+  },
+  "schema_version": "2.0",
+  "source_sha256": {
+    "evaluation-kit/benchmark.py": "81929c09c517985781bcf36a88ec6f404fb820c34de404c8b996f1f7952a18e8",
+    "prl_risk_component/__init__.py": "b5aeda173259a1207fb790928e926ef3d2bb265241f1dcd02c9722129821e7f3",
+    "prl_risk_component/__main__.py": "97a661e1bc419e1cd5cc4188dad303088ef6406dd8124b26e91a666bf9edf471",
+    "prl_risk_component/_core.py": "fd49863e6ff939834351457f00c615178a703b11c5c8ffc9f789426f69cb0f02",
+    "prl_risk_component/concentration.py": "9af642b44d9877d2a5448d5077ae90f9bac7fe4946e54c89176ff92b778a8e27",
+    "prl_risk_component/contract.py": "666343de0fd728cdbff29834f18014d15da0d29bdb720c440a7914646c876166",
+    "prl_risk_component/rebalance.py": "c4b82e0c24a708f8f872deb0ed8e3edb690e2617c9846763b3ea3171645ae84f",
+    "prl_risk_component/stress.py": "c8083ebc0522b6ff09b64708e8a9ee57a16ac6894d5e688a4212906a29c1b2a7",
+    "prl_risk_component/v2.py": "d64b84e9b3ae8b627ce60514bde914781718059d040ae2d956cf22c04354509f",
+    "pyproject.toml": "9fd421aef9621b79be7b17472abf3f5b3a2b875119f4175be1c56b9b35b74cee"
+  },
+  "warmup_calls": 1
+}

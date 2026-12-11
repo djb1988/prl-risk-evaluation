@@ -1,0 +1,56 @@
+{
+  "build_manifest_recomputed_and_current_inputs_verified": true,
+  "build_manifest_sha256": "0b0e2b1769d93909929672a1d196f1e24a4e0a70e3be185d32bca7244807b5e2",
+  "comparison": "Byte-identical fresh offline wheels and equal verified build-input/recipe manifests, distinct directories and wall-clock times",
+  "projection": "Actual technical measurements and digests; local absolute paths and repeated build stdout omitted.",
+  "runs": [
+    {
+      "build_manifest_sha256": "0b0e2b1769d93909929672a1d196f1e24a4e0a70e3be185d32bca7244807b5e2",
+      "build_tools": {
+        "pip": "26.2.2",
+        "setuptools": "84.2.1",
+        "wheel": "0.48.0"
+      },
+      "completed_at_utc": "2026-12-11T01:16:35.205519+00:00",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T01:16:34.008685+00:00",
+      "wheel_sha256": "b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4",
+      "zip_entry_timestamps": [
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "build_manifest_sha256": "0b0e2b1769d93909929672a1d196f1e24a4e0a70e3be185d32bca7244807b5e2",
+      "build_tools": {
+        "pip": "26.2.2",
+        "setuptools": "84.2.1",
+        "wheel": "0.48.0"
+      },
+      "completed_at_utc": "2026-12-11T01:16:38.337295+00:00",
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T01:16:37.407297+00:00",
+      "wheel_sha256": "b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4",
+      "zip_entry_timestamps": [
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "source_date_epoch": 315532800,
+  "source_receipt_sha256": "9f4bdd99880084139ee59d43cd31d7db18faf2cfc46c9894308127c73a454dcc",
+  "status": "PASS",
+  "wheel_sha256": "b3f07199704ecfd9e2ce231d36007917f3d618c8b98d2d50d1d914ddf3647bf4"
+}

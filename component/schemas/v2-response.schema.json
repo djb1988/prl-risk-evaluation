@@ -1,0 +1,570 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRL private schema 2.0 CLI response",
+  "description": "CLI envelope. Python analyze_v2 returns the $defs/result object. Every runtime numeric output is finite. INVALID_INPUT exits 2; OK exits 0.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "OK"
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        }
+      },
+      "required": [
+        "status",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "INVALID_INPUT"
+        },
+        "error": {
+          "type": "string",
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_hhi": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_top1_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_top5_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "max_hhi",
+        "max_top1_weight",
+        "max_top5_weight"
+      ],
+      "additionalProperties": false
+    },
+    "alert": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "enum": [
+            "hhi",
+            "top1_weight",
+            "top5_weight"
+          ]
+        },
+        "observed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "limit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "breached": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "metric",
+        "observed",
+        "limit",
+        "breached"
+      ],
+      "additionalProperties": false
+    },
+    "concentration": {
+      "type": "object",
+      "properties": {
+        "positive_position_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10001
+        },
+        "hhi": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "effective_positions": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10001
+        },
+        "top1_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "top5_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/limits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "within_supplied_limits": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alert"
+          },
+          "minItems": 0,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "positive_position_count",
+        "hhi",
+        "effective_positions",
+        "top1_weight",
+        "top5_weight",
+        "limits",
+        "within_supplied_limits",
+        "alerts"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,31}$"
+        },
+        "shares": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "equity",
+            "technology_equity",
+            "bond",
+            "cash",
+            "tbill",
+            "other"
+          ]
+        },
+        "market_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "applied_shock": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pnl": {
+          "type": "number"
+        },
+        "stressed_value": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "ticker",
+        "shares",
+        "price",
+        "sector",
+        "asset_class",
+        "market_value",
+        "weight",
+        "applied_shock",
+        "pnl",
+        "stressed_value"
+      ],
+      "additionalProperties": false
+    },
+    "stress_preset": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "preset"
+        },
+        "name": {
+          "enum": [
+            "ILLUSTRATIVE_EQUITY_CREDIT",
+            "ILLUSTRATIVE_LIQUIDITY",
+            "ILLUSTRATIVE_RATE_DURATION",
+            "ILLUSTRATIVE_TECH_CONCENTRATION"
+          ]
+        },
+        "calibration": {
+          "const": "illustrative_not_historical"
+        },
+        "asset_class_shocks": {
+          "type": "object",
+          "properties": {
+            "equity": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "technology_equity": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "bond": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "cash": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "tbill": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "other": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "equity",
+            "technology_equity",
+            "bond",
+            "cash",
+            "tbill",
+            "other"
+          ],
+          "additionalProperties": false
+        },
+        "total_pnl": {
+          "type": "number"
+        },
+        "portfolio_return": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "stressed_total": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode",
+        "name",
+        "calibration",
+        "asset_class_shocks",
+        "total_pnl",
+        "portfolio_return",
+        "stressed_total"
+      ],
+      "additionalProperties": false
+    },
+    "stress_custom": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "custom"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "calibration": {
+          "const": "caller_supplied_not_verified"
+        },
+        "coverage": {
+          "const": "every_normalized_ticker"
+        },
+        "total_pnl": {
+          "type": "number"
+        },
+        "portfolio_return": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "stressed_total": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode",
+        "name",
+        "calibration",
+        "coverage",
+        "total_pnl",
+        "portfolio_return",
+        "stressed_total"
+      ],
+      "additionalProperties": false
+    },
+    "trade": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,31}$"
+        },
+        "current_market_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "target_market_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sell_notional": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sell_shares": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "ticker",
+        "current_market_value",
+        "target_market_value",
+        "target_weight",
+        "sell_notional",
+        "sell_shares"
+      ],
+      "additionalProperties": false
+    },
+    "cash": {
+      "type": "object",
+      "properties": {
+        "before_market_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sale_proceeds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "after_market_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "after_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "aggregation_rounding_residual": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "before_market_value",
+        "sale_proceeds",
+        "after_market_value",
+        "after_weight",
+        "aggregation_rounding_residual"
+      ],
+      "additionalProperties": false
+    },
+    "rebalance": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "const": "fixed_value_fractional_sales_to_cash"
+        },
+        "optimized_constraint": {
+          "const": "max_non_cash_weight"
+        },
+        "max_non_cash_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_sale_notional": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimum_sale_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "non_cash_cap_satisfied": {
+          "type": "boolean"
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trade"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "cash": {
+          "$ref": "#/$defs/cash"
+        },
+        "post_trade_concentration": {
+          "$ref": "#/$defs/concentration"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "value_rounding_residual": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "optimized_constraint",
+        "max_non_cash_weight",
+        "minimum_sale_notional",
+        "minimum_sale_fraction",
+        "non_cash_cap_satisfied",
+        "trades",
+        "cash",
+        "post_trade_concentration",
+        "assumptions",
+        "value_rounding_residual"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "2.0"
+        },
+        "component_version": {
+          "const": "0.2.0"
+        },
+        "method": {
+          "const": "explicit_vector_stress_and_position_concentration"
+        },
+        "position_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "total_market_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "concentration": {
+          "$ref": "#/$defs/concentration"
+        },
+        "stress": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stress_preset"
+            },
+            {
+              "$ref": "#/$defs/stress_custom"
+            }
+          ]
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/position"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "rebalance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/rebalance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "component_version",
+        "method",
+        "position_count",
+        "total_market_value",
+        "concentration",
+        "stress",
+        "positions",
+        "rebalance",
+        "limitations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRL private schema 2.0 request",
+  "description": "Structural schema. The runtime additionally rejects duplicate JSON keys, nonfinite numbers/overflow, duplicate normalized tickers, and incomplete custom vector coverage. CLI input is at most 1048576 UTF-8 bytes.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/holding"
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "stress": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/preset"
+        },
+        {
+          "$ref": "#/$defs/custom"
+        }
+      ]
+    },
+    "limits": {
+      "$ref": "#/$defs/limits"
+    },
+    "rebalance": {
+      "$ref": "#/$defs/rebalance"
+    }
+  },
+  "required": [
+    "schema_version",
+    "holdings",
+    "stress"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "holding": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Runtime strips surrounding whitespace and uppercases, then requires [A-Z0-9][A-Z0-9._:-]{0,31}; normalized tickers must be unique."
+        },
+        "shares": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "equity",
+            "technology_equity",
+            "bond",
+            "cash",
+            "tbill",
+            "other"
+          ]
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Trimmed value must have 1 through 100 characters."
+        }
+      },
+      "required": [
+        "ticker",
+        "shares",
+        "price",
+        "asset_class"
+      ],
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "preset"
+        },
+        "name": {
+          "enum": [
+            "ILLUSTRATIVE_EQUITY_CREDIT",
+            "ILLUSTRATIVE_LIQUIDITY",
+            "ILLUSTRATIVE_RATE_DURATION",
+            "ILLUSTRATIVE_TECH_CONCENTRATION"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "custom": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "custom"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Trimmed value must have 1 through 100 characters."
+        },
+        "shocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ticker": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Runtime strips surrounding whitespace and uppercases, then requires [A-Z0-9][A-Z0-9._:-]{0,31}; normalized tickers must be unique."
+              },
+              "shock": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "ticker",
+              "shock"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "mode",
+        "name",
+        "shocks"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_hhi": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_top1_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_top5_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "max_hhi",
+        "max_top1_weight",
+        "max_top5_weight"
+      ],
+      "additionalProperties": false
+    },
+    "rebalance": {
+      "type": "object",
+      "properties": {
+        "max_non_cash_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "max_non_cash_weight"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

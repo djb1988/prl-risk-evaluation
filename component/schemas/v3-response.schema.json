@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRL schema3.0 CLI response",
+  "description": "The Python analyze_v3 function returns the result object. Rational strings are exact; semantic numerical bounds and conservation are enforced by the runtime.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "OK"
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        }
+      },
+      "required": [
+        "status",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "INVALID_INPUT"
+        },
+        "error": {
+          "type": "string",
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "position_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "hhi": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "effective_positions": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "top1_weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "top5_weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        }
+      },
+      "required": [
+        "position_count",
+        "hhi",
+        "effective_positions",
+        "top1_weight",
+        "top5_weight"
+      ],
+      "additionalProperties": false
+    },
+    "holding": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,31}$"
+        },
+        "asset_class": {
+          "enum": [
+            "equity",
+            "technology_equity",
+            "bond",
+            "cash",
+            "tbill",
+            "other"
+          ]
+        },
+        "shares": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "price": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "market_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "account_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "lot_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        }
+      },
+      "required": [
+        "ticker",
+        "asset_class",
+        "shares",
+        "price",
+        "market_value",
+        "weight",
+        "account_count",
+        "lot_count"
+      ],
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+        },
+        "category": {
+          "enum": [
+            "taxable",
+            "tax_deferred",
+            "tax_exempt"
+          ]
+        },
+        "lot_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "total_market_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "cash_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "concentration": {
+          "$ref": "#/$defs/metrics"
+        }
+      },
+      "required": [
+        "account_id",
+        "category",
+        "lot_count",
+        "total_market_value",
+        "cash_value",
+        "concentration"
+      ],
+      "additionalProperties": false
+    },
+    "breach": {
+      "type": "object",
+      "properties": {
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,31}$"
+        },
+        "weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "minimum_sale_notional": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        }
+      },
+      "required": [
+        "ticker",
+        "weight",
+        "minimum_sale_notional"
+      ],
+      "additionalProperties": false
+    },
+    "household": {
+      "type": "object",
+      "properties": {
+        "account_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "lot_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "ticker_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10001
+        },
+        "total_market_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "cash_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "holdings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/holding"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/account"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "concentration": {
+          "$ref": "#/$defs/metrics"
+        },
+        "cash_concentration_method": {
+          "const": "all_cash_tickers_combined_into_one_bucket"
+        },
+        "max_non_cash_weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "cap_breaches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/breach"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "account_count",
+        "lot_count",
+        "ticker_count",
+        "total_market_value",
+        "cash_value",
+        "holdings",
+        "accounts",
+        "concentration",
+        "cash_concentration_method",
+        "max_non_cash_weight",
+        "cap_breaches"
+      ],
+      "additionalProperties": false
+    },
+    "trade": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+        },
+        "account_category": {
+          "enum": [
+            "taxable",
+            "tax_deferred",
+            "tax_exempt"
+          ]
+        },
+        "lot_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+        },
+        "ticker": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,31}$"
+        },
+        "priority_tier": {
+          "enum": [
+            "declared_priority",
+            "loss",
+            "long_term_nonloss",
+            "short_term_nonloss"
+          ]
+        },
+        "sell_shares": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "sell_notional": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "basis_allocated": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "economic_realized_gain": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "taxable_category_gain_proxy": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        }
+      },
+      "required": [
+        "account_id",
+        "account_category",
+        "lot_id",
+        "ticker",
+        "priority_tier",
+        "sell_shares",
+        "sell_notional",
+        "basis_allocated",
+        "economic_realized_gain",
+        "taxable_category_gain_proxy"
+      ],
+      "additionalProperties": false
+    },
+    "cash": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"
+        },
+        "initial_cash_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "sale_proceeds": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "ending_cash_value": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        }
+      },
+      "required": [
+        "account_id",
+        "initial_cash_value",
+        "sale_proceeds",
+        "ending_cash_value"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "const": "proportional_sale_of_each_lot_within_each_capped_ticker"
+        },
+        "policy_economic_realized_gain": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "pro_rata_economic_realized_gain": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "policy_taxable_category_gain_proxy": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "pro_rata_taxable_category_gain_proxy": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "hypothetical_gain_proxy_difference": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        }
+      },
+      "required": [
+        "baseline",
+        "policy_economic_realized_gain",
+        "pro_rata_economic_realized_gain",
+        "policy_taxable_category_gain_proxy",
+        "pro_rata_taxable_category_gain_proxy",
+        "hypothetical_gain_proxy_difference"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "const": "declared_priority_then_loss_long_short"
+        },
+        "model": {
+          "const": "fixed_value_fractional_sales_cash_stays_in_source_account"
+        },
+        "max_non_cash_weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "minimum_sale_notional": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "trades": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trade"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "cash_by_account": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cash"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "comparison": {
+          "$ref": "#/$defs/comparison"
+        },
+        "post_trade_concentration": {
+          "$ref": "#/$defs/metrics"
+        },
+        "post_trade_max_non_cash_weight": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$",
+          "maxLength": 5000,
+          "description": "Exact reduced rational string: integer or signed numerator/positive denominator. No decimal rounding or binary float."
+        },
+        "cap_satisfied": {
+          "const": true
+        },
+        "exact_value_conservation": {
+          "const": true
+        }
+      },
+      "required": [
+        "policy",
+        "model",
+        "max_non_cash_weight",
+        "minimum_sale_notional",
+        "trades",
+        "cash_by_account",
+        "comparison",
+        "post_trade_concentration",
+        "post_trade_max_non_cash_weight",
+        "cap_satisfied",
+        "exact_value_conservation"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "component_version": {
+          "const": "0.3.0"
+        },
+        "arithmetic": {
+          "const": "exact_decimal_input_rational_output"
+        },
+        "household": {
+          "$ref": "#/$defs/household"
+        },
+        "remediation": {
+          "$ref": "#/$defs/plan"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "component_version",
+        "arithmetic",
+        "household",
+        "remediation",
+        "limitations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

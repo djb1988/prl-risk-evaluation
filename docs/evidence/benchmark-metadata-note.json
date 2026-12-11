@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "benchmark_sha256": "b7baf137983d6fa4389fecf701e1771950a6c45ef7ea8e1cbda502a89c225da0",
+  "change": "Only pyproject.toml project.description changed after timing; version, runtime code and benchmark program are byte-identical",
+  "measured_pyproject_sha256": "b2e34d53e1a321af05e570d074e279fe2c7d7cf6a84374a05acd64804d225c9c",
+  "final_pyproject_sha256": "692f37cb0a9727a92dbc045e504401bedad98affa11a5e1c9e3046d0207d547d",
+  "reconstructing_only_prior_description_matches_measured_hash": true,
+  "all_other_measured_source_hashes_match": true,
+  "performance_repeated": false,
+  "reason": "Metadata-only description edit does not execute in measured API/CLI; preserve original measurement inputs honestly"
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prl-risk-component"
+version = "0.3.0"
+description = "Evaluation component for transparent portfolio sensitivity and household lot calculations"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+prl-risk = "prl_risk_component.__main__:main"
+prl-risk-v2 = "prl_risk_component.v2:main"
+prl-risk-v3 = "prl_risk_component.v3:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prl_risk_component*"]

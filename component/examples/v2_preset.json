@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.0",
+  "holdings": [
+    {"ticker": "EQ", "shares": 60, "price": 10, "asset_class": "equity"},
+    {"ticker": "BOND", "shares": 30, "price": 10, "asset_class": "bond"},
+    {"ticker": "CASH", "shares": 100, "price": 1, "asset_class": "cash"}
+  ],
+  "stress": {"mode": "preset", "name": "ILLUSTRATIVE_EQUITY_CREDIT"},
+  "limits": {"max_hhi": 0.45, "max_top1_weight": 0.6, "max_top5_weight": 1},
+  "rebalance": {"max_non_cash_weight": 0.25}
+}

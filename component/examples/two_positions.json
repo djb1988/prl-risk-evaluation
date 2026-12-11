@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "holdings": [
+    {"ticker": "AAA", "shares": 10, "price": 100, "sector": "Technology"},
+    {"ticker": "BBB", "shares": 20, "price": 50, "sector": "Utilities"}
+  ],
+  "scenario": {"name": "Broad market selloff", "shock": -0.1}
+}

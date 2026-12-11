@@ -1,0 +1,154 @@
+{
+  "differential_cases": 33,
+  "display_regressions": 6,
+  "independent_sensitivity_oracles": 3,
+  "json_boundary_rejections": 12,
+  "measured_at_utc": "2026-12-11T01:23:32.595Z",
+  "projection": "Private receipt path labels mapped to the identical public technical files; numerical outcomes unchanged.",
+  "results": [
+    {
+      "id": "random_00",
+      "status": "PASS"
+    },
+    {
+      "id": "random_01",
+      "status": "PASS"
+    },
+    {
+      "id": "random_02",
+      "status": "PASS"
+    },
+    {
+      "id": "random_03",
+      "status": "PASS"
+    },
+    {
+      "id": "random_04",
+      "status": "PASS"
+    },
+    {
+      "id": "random_05",
+      "status": "PASS"
+    },
+    {
+      "id": "random_06",
+      "status": "PASS"
+    },
+    {
+      "id": "random_07",
+      "status": "PASS"
+    },
+    {
+      "id": "random_08",
+      "status": "PASS"
+    },
+    {
+      "id": "random_09",
+      "status": "PASS"
+    },
+    {
+      "id": "random_10",
+      "status": "PASS"
+    },
+    {
+      "id": "random_11",
+      "status": "PASS"
+    },
+    {
+      "id": "random_12",
+      "status": "PASS"
+    },
+    {
+      "id": "random_13",
+      "status": "PASS"
+    },
+    {
+      "id": "random_14",
+      "status": "PASS"
+    },
+    {
+      "id": "random_15",
+      "status": "PASS"
+    },
+    {
+      "id": "random_16",
+      "status": "PASS"
+    },
+    {
+      "id": "random_17",
+      "status": "PASS"
+    },
+    {
+      "id": "random_18",
+      "status": "PASS"
+    },
+    {
+      "id": "random_19",
+      "status": "PASS"
+    },
+    {
+      "id": "random_20",
+      "status": "PASS"
+    },
+    {
+      "id": "random_21",
+      "status": "PASS"
+    },
+    {
+      "id": "random_22",
+      "status": "PASS"
+    },
+    {
+      "id": "random_23",
+      "status": "PASS"
+    },
+    {
+      "id": "demo",
+      "status": "PASS"
+    },
+    {
+      "id": "negative_proxy_comparison",
+      "status": "PASS"
+    },
+    {
+      "id": "third_share",
+      "status": "PASS"
+    },
+    {
+      "id": "tiny_cash_beside_large_equity",
+      "status": "PASS"
+    },
+    {
+      "id": "largest_decimal_values",
+      "status": "PASS"
+    },
+    {
+      "id": "coprime_partial_gains",
+      "status": "PASS"
+    },
+    {
+      "id": "normalized_unicode_ids",
+      "status": "PASS"
+    },
+    {
+      "id": "reject_numeric_json_instead_of_decimal_string",
+      "status": "PASS"
+    },
+    {
+      "id": "reject_cap_above_one",
+      "status": "PASS"
+    }
+  ],
+  "sample_cases": 1,
+  "scope": "Offline Node exact-rational differential, JSON-boundary and small-value display checks; no browser layout, network, production or independent financial validation claim.",
+  "source_sha256": {
+    "docs/app.js": "e628c949cfc036447be9bc0f9947beee2cc554877e5fb8d6983e85631beedf0d",
+    "docs/display.js": "0b471218dd5e6c308779179513437ab051825cf7197f2cff64e87b655c0777a5",
+    "docs/engine.js": "3dc00d2788be5c23940b4d453532c086a87fb39db9c317ca4e305dfb1d23a45f",
+    "docs/evidence/browser-cases.json": "b671f10ce39d1ceb4093a6b44308db42d2c78cdf8f06dfa9f4ace1f8fa90881b",
+    "docs/index.html": "93320370530a0b48efba9784bc48ba51e6a0e26843c3e04803ec06a112338109",
+    "docs/styles.css": "9e07971b293b29a2307b2c9d20bdd54a394259a281883b2113ab1ec53772eeb1",
+    "docs/worker.js": "572e12d5a359cd843eeb4bd78cc8a3c68de5e578089ff79f012389935bafe539"
+  },
+  "status": "PASS"
+}
