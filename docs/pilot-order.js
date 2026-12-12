@@ -21,7 +21,7 @@
       'Provider legal name / authorized signer: ____________________',
       'Buyer authorized signer / agreement date: ____________________', '',
       'This unsigned proposal does not create a contract, license, invoice or payment obligation. Filling, printing or downloading it does not accept terms or reserve capacity.', '',
-      'Dan Bilsker — Founder, Portfolio Risk Labs',
+      'Portfolio Risk Labs',
       'hello@portfoliorisklabs.com', ''
     ].join('\n');
   }
