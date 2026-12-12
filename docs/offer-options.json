@@ -1,9 +1,29 @@
 {
-  "schema_version": "1.0",
-  "catalog_version": "15.1.0",
-  "status": "NONBINDING_PUBLISHED_OPTIONS_SUBJECT_TO_WRITTEN_AGREEMENT",
+  "schema_version": "1.1",
+  "catalog_version": "2026.12.12-v24",
+  "status": "NONBINDING_PROPOSALS_SUBJECT_TO_SIGNED_AGREEMENT",
   "currency": "USD",
   "contact": "hello@portfoliorisklabs.com",
+  "published_components": [
+    {
+      "slug": "prl-risk-component",
+      "display_name": "Household Portfolio Risk Component",
+      "version": "0.4.0",
+      "scope_summary": "Exact household concentration and caller-declared tax-lot gain-comparison simulation; no tax-liability or execution service."
+    },
+    {
+      "slug": "prl-fiduciary-evidence",
+      "display_name": "Evidence Byte-Integrity Component",
+      "version": "0.2.0",
+      "scope_summary": "SHA-256 byte-integrity comparison of input/policy/output envelopes against an independently retained fingerprint; no identity authentication or semantic replay."
+    },
+    {
+      "slug": "prl-treasury-concentration",
+      "display_name": "Treasury Concentration Component",
+      "version": "0.1.0",
+      "scope_summary": "Exact positive gross exposures with supplied FX, declared related groups, and caller-configured counterparty/group weight and absolute limits; no maturity ladder."
+    }
+  ],
   "options": [
     {
       "offer_id": "EVAL-14D",
@@ -11,62 +31,82 @@
       "minimum_price_cents": 0,
       "maximum_price_cents": 0,
       "period": "14_day_review_target",
-      "scope": "Synthetic local technical review of one or more selected existing components; no production access or account connection.",
+      "scope": "Synthetic browser evaluation where published, or local evaluation using the released component, plus one proposed synthetic go/no-go fit check.",
       "deliverables": [
         "Published evaluator, current evaluation wheel, JSON contracts, synthetic examples and a reproducibility checklist.",
         "One customer-owned input/output fixture is scoped for a go/no-go fit decision."
       ],
       "support_hours": 0,
-      "support_period": null,
       "support_scope": "Self-directed evaluation. A 14-day review target is a proposed process window, not a paid support or delivery promise."
     },
     {
       "offer_id": "PILOT-MONTHLY",
-      "name": "Scoped monthly pilot",
+      "name": "Fixed-term 30-day pilot",
       "minimum_price_cents": 250000,
       "maximum_price_cents": 250000,
-      "period": "one_month",
-      "scope": "One selected existing engine. Additional environments, integrations or live operations require a new scope.",
+      "period": "30_calendar_days",
+      "scope": "One selected released component, one legal entity, one named application and one agreed evaluation deployment for 30 calendar days. Added environments or live operations require a new scope.",
       "deliverables": [
         "One named component version for one organization, one application and one agreed evaluation deployment.",
         "Up to ten agreed synthetic fixtures, a versioned input/output mapping and one acceptance summary.",
-        "Up to four hours of bounded asynchronous integration assistance during the month."
+        "Up to four hours of bounded asynchronous integration assistance during the agreed 30-day period."
       ],
       "support_hours": 4,
-      "support_period": "one_month",
-      "support_scope": "Proposed business-day acknowledgement target only; no 24/7 support, custom feature promise or automatic renewal."
+      "support_scope": "Proposed business-day acknowledgement target only; no 24/7 support, custom feature promise or automatic renewal.",
+      "kickoff_payment_cents": 125000,
+      "acceptance_payment_cents": 125000,
+      "upgrade_credit_max_cents": 250000,
+      "upgrade_credit_window_days": 60,
+      "upgrade_credit_terms": "Proposed credit, only if included in the signed upgrade agreement: actual settled pilot fees, up to $2,500, applied once to one eligible annual OEM or internal source upgrade executed within 60 calendar days of agreed pilot kickoff. Full advertised net prices assume the full pilot fee has settled. No credit against unpaid fees, cash refund, automatic renewal or automatic license grant.",
+      "auto_renewal": false
     },
     {
       "offer_id": "OEM-SINGLE-ANNUAL",
-      "name": "Single-engine OEM license",
+      "name": "Single-component OEM license",
       "minimum_price_cents": 2400000,
       "maximum_price_cents": 2400000,
       "period": "year",
-      "scope": "One engine: prl-risk-component or prl-fiduciary-evidence. No per-call LLM dependency or PRL-hosted API is included.",
+      "scope": "One selected released Risk, Evidence or Treasury component for one legal entity and one named production application. No PRL-hosted API is included.",
       "deliverables": [
         "One selected existing engine with versioned wheel, documented Python/CLI/JSON interface, examples and component-specific verification tests.",
         "Use by one legal entity in one named customer application; calculation outputs may be embedded in that application under the written license.",
         "Twelve included support hours during the contract year and documented defect triage for the covered version."
       ],
       "support_hours": 12,
-      "support_period": "year",
-      "support_scope": "Hours do not roll over. New interfaces, data adapters, custom calculations or broad security audits are separately scoped."
+      "support_scope": "Hours do not roll over. New interfaces, data adapters, custom calculations or broad security audits are separately scoped.",
+      "net_year1_after_full_settled_pilot_credit_cents": 2150000
     },
     {
       "offer_id": "OEM-BUNDLE-ANNUAL",
-      "name": "Risk and evidence OEM bundle",
+      "name": "Any-two-component OEM bundle",
       "minimum_price_cents": 3000000,
       "maximum_price_cents": 3000000,
       "period": "year",
-      "scope": "This bundle covers risk and evidence. Treasury concentration is scoped separately; pre-trade functionality is excluded.",
+      "scope": "Any two selected released Risk, Evidence or Treasury components for one legal entity and one named application. Pre-trade functionality is excluded.",
       "deliverables": [
-        "Both existing versioned components: household concentration/gain-comparison engine and input/policy/output integrity envelope.",
+        "Two selected existing versioned components with their supported contracts and component-specific verification tests.",
         "A shared synthetic integration example with component-specific tests and independently retained digest instructions.",
         "Sixteen included support hours during the contract year for one legal entity and one named application."
       ],
       "support_hours": 16,
-      "support_period": "year",
-      "support_scope": "The bundle does not add regulatory certification, identity signatures, managed retention, market-data feeds or a hosted service."
+      "support_scope": "The bundle does not add regulatory certification, identity signatures, managed retention, market-data feeds or a hosted service.",
+      "net_year1_after_full_settled_pilot_credit_cents": 2750000
+    },
+    {
+      "offer_id": "OEM-SUITE-ANNUAL",
+      "name": "Full three-component OEM suite",
+      "minimum_price_cents": 3600000,
+      "maximum_price_cents": 3600000,
+      "period": "year",
+      "scope": "One legal entity and one named production application covering all three PRL components (Household Risk + Treasury Concentration + Fiduciary Evidence).",
+      "deliverables": [
+        "Risk 0.4.0, Evidence 0.2.0 and Treasury concentration 0.1.0 with their supported contracts and component-specific examples.",
+        "One legal entity and one named application under the written license.",
+        "Twenty-four included support hours during the contract year."
+      ],
+      "support_hours": 24,
+      "support_scope": "The bundle does not add regulatory certification, identity signatures, managed retention, market-data feeds or a hosted service.",
+      "net_year1_after_full_settled_pilot_credit_cents": 3350000
     },
     {
       "offer_id": "CUSTOM-SCOPED-WORK",
@@ -74,14 +114,13 @@
       "minimum_price_cents": 750000,
       "maximum_price_cents": 2500000,
       "period": "scoped_project",
-      "scope": "A nonbinding $7,500–$25,000 range; no specific build is accepted or promised by publishing the range.",
+      "scope": "Fixed-scope adapter, schema mapping, or reporting module against written acceptance criteria.",
       "deliverables": [
         "One written specification, supported-input boundary and explicit excluded cases.",
         "The agreed adapter, fixture set or deterministic calculation module, plus its component-specific tests and handoff instructions.",
         "Up to two review rounds for the agreed acceptance fixtures; added requirements require a separately accepted change order."
       ],
       "support_hours": null,
-      "support_period": "project",
       "support_scope": "Capacity, engineering hours and schedule are estimated after discovery and included in the fixed scope. No open-ended development or legal/compliance opinion is offered."
     },
     {
@@ -90,15 +129,15 @@
       "minimum_price_cents": 4500000,
       "maximum_price_cents": 4500000,
       "period": "one_time",
-      "scope": "Proposed perpetual internal use by one legal entity under a nonexclusive license. PRL retains ownership. No assignment, exclusivity, standalone source resale or sublicensing is included.",
+      "scope": "Proposed perpetual internal use of one defined component snapshot by one legal entity under a nonexclusive license. Portfolio Risk Labs retains ownership; no assignment, exclusivity, standalone source resale, sublicensing or private operating factory is included.",
       "deliverables": [
-        "A manifest-limited snapshot of the two existing component source trees and their component-specific tests, schemas, examples, build recipes and technical documentation.",
+        "A manifest-limited snapshot of one selected released component source tree and its tests, schemas, examples, build recipe and technical documentation.",
         "One reproducible package build and transfer checklist for the agreed supported environment.",
         "Up to eight hours of asynchronous handoff assistance within thirty days of delivery."
       ],
       "support_hours": 8,
-      "support_period": "first_30_days",
-      "support_scope": "Future maintenance is optional and separately priced. No independent escrow service is included or represented as established."
+      "support_scope": "Optional maintenance is separately agreed at USD6000/year. No independent escrow service is included or represented as established.",
+      "net_after_full_settled_pilot_credit_cents": 4250000
     },
     {
       "offer_id": "MAINTENANCE-OPTIONAL",
@@ -112,7 +151,6 @@
         "Up to six support hours in the contract year, with a bounded issue list and written change notes."
       ],
       "support_hours": 6,
-      "support_period": "year",
       "support_scope": "No new feature roadmap, production uptime, guaranteed fix deadline or open-ended support. A new major interface is separately scoped."
     }
   ],
@@ -120,6 +158,7 @@
     "Prices are proposed in USD, excluding applicable taxes and agreed pass-through charges.",
     "Scope, capacity, rights, payment timing and acceptance require a separate written agreement.",
     "No automatic payment, renewal, production permission or ownership transfer occurs through this page.",
-    "The components run in the customer environment. Customer hosting, data permissions and operational controls remain with the customer."
+    "The components run in the customer environment. Customer hosting, data permissions and operational controls remain with the customer.",
+    "Portfolio Risk Labs is a trading name. Provider legal identity, authorized signers and verified payment instructions remain to be agreed; no formed legal entity or signed deal is asserted."
   ]
 }

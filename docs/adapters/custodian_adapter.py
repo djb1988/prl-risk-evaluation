@@ -123,10 +123,12 @@ def _asset(declarations,security_id,path):
     return value
 
 
-def _lot(aid,category,currency,lot_id,ticker,asset,quantity,price,basis,acquired,period):
-    return {'account_id':aid,'account_category':category,'currency':currency,'lot_id':lot_id,'ticker':ticker,
+def _lot(aid,category,currency,lot_id,ticker,asset,quantity,price,basis,acquired,period,*,provider_security_id=None):
+    row={'account_id':aid,'account_category':category,'currency':currency,'lot_id':lot_id,'ticker':ticker,
         'asset_class':asset,'shares':_text(quantity,'lot.shares'),'price':_text(price,'lot.price'),
         'cost_basis_per_share':_text(basis,'lot.cost_basis_per_share'),'acquired_at':acquired,'holding_period':period}
+    if provider_security_id is not None: row['provider_security_id']=provider_security_id
+    return row
 
 
 def _validated(request):
@@ -138,11 +140,12 @@ def _validated(request):
     module.analyze_v3(request)
 
 
-def _finish(records,declarations,cap,totals,source):
+def _finish(records,declarations,cap,totals,source,*,provider=None):
     base,as_of,categories=_declarations(declarations)
     cap=_number(cap,'max_non_cash_weight')
     if cap>1: raise AdapterHold('max_non_cash_weight','CAP_OUT_OF_RANGE')
     grouped={aid:[] for aid in categories};observed={aid:Fraction(0) for aid in categories};provenance=[]
+    ticker_identities={};identity_tickers={}
     for i,row in enumerate(_rows(records,'records')):
         path='records['+str(i)+']'
         aid=_id(_need(row,'account_id',path),path+'.account_id')
@@ -151,6 +154,20 @@ def _finish(records,declarations,cap,totals,source):
         lot_id=_id(_need(row,'lot_id',path),path+'.lot_id');ticker=_id(_need(row,'ticker',path),path+'.ticker',32)
         asset=_need(row,'asset_class',path)
         if asset not in CLASSES: raise AdapterHold(path+'.asset_class')
+        # v3 groups the entire household by strip().upper() ticker. Preserve
+        # opaque provider IDs without case folding and check before that lossy
+        # projection. A collision is ambiguous, not proof of different assets.
+        normalized_ticker=ticker.strip().upper();security_id=None
+        if provider is not None:
+            if asset!='cash' or row.get('provider_security_id') is not None:
+                security_id=_id(_need(row,'provider_security_id',path),path+'.provider_security_id')
+            if asset!='cash':
+                previous=ticker_identities.setdefault(normalized_ticker,security_id)
+                if previous!=security_id:
+                    raise AdapterHold(path+'.provider_security_id','AMBIGUOUS_PROVIDER_SECURITY_IDENTITIES_FOR_TICKER')
+                previous_ticker=identity_tickers.setdefault(security_id,normalized_ticker)
+                if previous_ticker!=normalized_ticker:
+                    raise AdapterHold(path+'.ticker','INCONSISTENT_TICKERS_FOR_PROVIDER_SECURITY_ID')
         qty=_number(_need(row,'shares',path),path+'.shares',True);price=_number(_need(row,'price',path),path+'.price',True)
         basis=_number(_need(row,'cost_basis_per_share',path),path+'.cost_basis_per_share')
         period=_need(row,'holding_period',path)
@@ -164,8 +181,12 @@ def _finish(records,declarations,cap,totals,source):
         grouped[aid].append({'lot_id':lot_id,'ticker':ticker,'asset_class':asset,'shares':_text(qty,path+'.shares'),
             'price':_text(price,path+'.price'),'cost_basis_per_share':_text(basis,path+'.cost_basis_per_share'),'holding_period':period})
         observed[aid]+=qty*price
+        identity_basis=('declared_currency_cash' if asset=='cash' else
+                        'provider_snapshot_identifier' if provider is not None else 'caller_canonical_ticker_assumption')
         provenance.append({'account_id':aid,'lot_id':lot_id,'currency':currency,'acquired_at':acquired,
-            'cost_basis_total_exact':str(qty*basis),'market_value_exact':str(qty*price)})
+            'cost_basis_total_exact':str(qty*basis),'market_value_exact':str(qty*price),
+            'normalized_ticker':normalized_ticker,'identity_basis':identity_basis,
+            'provider_namespace':provider,'provider_security_id':security_id})
     if type(totals) is not dict or set(totals)!=set(categories): raise AdapterHold('account_totals','COMPLETE_ACCOUNT_TOTAL_RECONCILIATION_REQUIRED')
     for aid in categories:
         if not grouped[aid]: raise AdapterHold('accounts.lots','EMPTY_ACCOUNT_UNREPRESENTABLE_IN_V3')
@@ -176,7 +197,11 @@ def _finish(records,declarations,cap,totals,source):
     except (ValueError,ImportError,AttributeError): raise AdapterHold('request','ACTUAL_V3_CONTRACT_REJECTED_OR_UNAVAILABLE') from None
     return {'status':'READY','request':request,'required_missing_fields':[], 'source_adapter':source,
         'provenance':{'valuation_currency':base,'as_of':as_of.isoformat(),'lots':provenance,
-                      'account_totals_exact':{a:str(v) for a,v in observed.items()},'classifications':'explicit caller declarations'},
+                      'account_totals_exact':{a:str(v) for a,v in observed.items()},'classifications':'explicit caller declarations',
+                      'security_identity':{'mode':'within_provider_snapshot' if provider is not None else 'caller_canonical_ticker_assumption',
+                          'provider_namespace':provider,'ticker_normalization':'strip().upper()',
+                          'cross_provider_identity_resolution':False,
+                          'assumption':'Each normalized non-cash ticker denotes one security across all supplied accounts; explicit rows require caller-resolved canonical tickers.'}},
         'validated_contract':'3.0','live_provider_integration_verified':False,'included_in_existing_released_wheel':False,
         'scope':'Exact snapshot normalization tested with documented-shape synthetic fixtures; no provider connection, FX, date-to-tax-period inference, tax advice or freshness guarantee.'}
 
@@ -236,7 +261,7 @@ def normalize_plaid_investments_payload(payload,*,declarations,max_non_cash_weig
             if asset=='cash':
                 if len(records)>=10000: raise AdapterHold('lots','TOTAL_LOT_BOUND')
                 if sec.get('type')!='cash' or price!=1: raise AdapterHold(path,'CASH_EQUIVALENT_IS_NOT_AUTOMATICALLY_CURRENCY_CASH')
-                records.append(_lot(aid,categories[aid],base,'CASH-'+str(i),ticker,'cash',qty,price,Fraction(1),None,'not_applicable'));continue
+                records.append(_lot(aid,categories[aid],base,'CASH-'+str(i),ticker,'cash',qty,price,Fraction(1),None,'not_applicable',provider_security_id=sid));continue
             lot_qty=Fraction(0);lot_basis=Fraction(0)
             for j,raw in enumerate(_rows(_need(holding,'tax_lots',path),path+'.tax_lots')):
                 lp=path+'.tax_lots['+str(j)+']'
@@ -246,11 +271,11 @@ def normalize_plaid_investments_payload(payload,*,declarations,max_non_cash_weig
                 if _need(raw,'position_type',lp)!='LONG': raise AdapterHold(lp,'SHORT_OR_UNKNOWN_LOT_POSITION')
                 quantity=_number(_need(raw,'quantity',lp),lp+'.quantity',True);basis=_number(_need(raw,'cost_basis',lp),lp+'.cost_basis')
                 if raw.get('current_value') is not None and _number(raw['current_value'],path+'.lot.current_value')!=quantity*price: raise AdapterHold(path,'LOT_MARKET_VALUE_MISMATCH')
-                records.append(_lot(aid,categories[aid],base,lid,ticker,asset,quantity,price,basis/quantity,acquired,_period(declarations,aid,lid,path)))
+                records.append(_lot(aid,categories[aid],base,lid,ticker,asset,quantity,price,basis/quantity,acquired,_period(declarations,aid,lid,path),provider_security_id=sid))
                 lot_qty+=quantity;lot_basis+=basis
             if lot_qty!=qty: raise AdapterHold(path+'.tax_lots','LOT_QUANTITY_COVERAGE_MISMATCH')
             if holding.get('cost_basis') is not None and _number(holding['cost_basis'],path+'.cost_basis')!=lot_basis: raise AdapterHold(path,'AGGREGATE_BASIS_MISMATCH')
-        return _finish(records,declarations,max_non_cash_weight,totals,'plaid_investments_holdings_get')
+        return _finish(records,declarations,max_non_cash_weight,totals,'plaid_investments_holdings_get',provider='plaid')
     return _hold('plaid_investments_holdings_get',run)
 
 
@@ -299,10 +324,10 @@ def normalize_snaptrade_holdings_payload(payload,*,declarations,max_non_cash_wei
                     if _need(raw,'position_type','tax_lot')!='LONG': raise AdapterHold('tax_lot.position_type','SHORT_OR_UNKNOWN_LOT_POSITION')
                     quantity=_number(_need(raw,'quantity','tax_lot'),'tax_lot.quantity',True);basis=_number(_need(raw,'cost_basis','tax_lot'),'tax_lot.cost_basis')
                     if raw.get('current_value') is not None and _number(raw['current_value'],'tax_lot.current_value')!=quantity*price: raise AdapterHold('tax_lot.current_value','LOT_MARKET_VALUE_MISMATCH')
-                    records.append(_lot(aid,categories[aid],base,lid,ticker,asset,quantity,price,basis/quantity,acquired,_period(declarations,aid,lid,'tax_lot')))
+                    records.append(_lot(aid,categories[aid],base,lid,ticker,asset,quantity,price,basis/quantity,acquired,_period(declarations,aid,lid,'tax_lot'),provider_security_id=sid))
                     lot_qty+=quantity;lot_basis+=basis
                 if lot_qty!=qty: raise AdapterHold('position.tax_lots','LOT_QUANTITY_COVERAGE_MISMATCH')
                 if pos.get('cost_basis') is not None and _number(pos['cost_basis'],'position.cost_basis')*qty!=lot_basis: raise AdapterHold('position.cost_basis','AVERAGE_BASIS_AND_LOTS_MISMATCH')
         if seen!=set(categories): raise AdapterHold('account_snapshots','EXACT_ACCOUNT_COVERAGE_REQUIRED')
-        return _finish(records,declarations,max_non_cash_weight,totals,'snaptrade_positions_all_and_balances_v2')
+        return _finish(records,declarations,max_non_cash_weight,totals,'snaptrade_positions_all_and_balances_v2',provider='snaptrade')
     return _hold('snaptrade_positions_all_and_balances_v2',run)

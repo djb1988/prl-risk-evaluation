@@ -33,6 +33,38 @@ account_id,account_category,currency,lot_id,ticker,asset_class,shares,price,cost
 CSV and custody rows need declared account totals for reconciliation. Every
 account must have positive-valued lots because that is the current v3 boundary.
 
+## Security identity and ticker aggregation
+
+The existing schema-3.0 calculation aggregates every supplied account by ticker
+after `strip().upper()` normalization. A ticker alone does not establish security
+identity. Before creating a provider request, this preview retains Plaid
+`security_id` or SnapTrade `instrument.id` and checks the entire supplied
+household. Different IDs from the same provider that map to the same normalized
+non-cash ticker return `HOLD` with
+`AMBIGUOUS_PROVIDER_SECURITY_IDENTITIES_FOR_TICKER`. One provider ID mapped to
+conflicting normalized tickers also returns `HOLD`. Provider IDs retain their
+original case; ticker normalization is not applied to them.
+
+Repeated holdings of the same provider security ID and normalized ticker across
+accounts remain supported. Different IDs are treated as ambiguous: they are not
+asserted to represent different economic securities. Resolve the mapping against
+the source records before supplying an explicit canonical input. The preview
+does not match identities across providers, and an ID from one provider is not
+compared with an ID from another provider.
+
+Explicit custodian rows and CSV have no provider security-ID column. Their
+required input assumption is that every normalized non-cash ticker already
+denotes exactly one security across all supplied accounts. The caller must
+resolve symbol collisions and identity mappings before using those entry points;
+the adapter cannot independently verify this assumption. `READY` records
+`security_identity.mode: "caller_canonical_ticker_assumption"` in provenance.
+It does not certify identity merely because quantities and totals reconcile.
+
+Declared currency cash is excluded from the non-cash identity collision check
+and still undergoes the existing currency, amount and account-total checks.
+Plaid cash security IDs remain in provenance. SnapTrade balance cash has no
+instrument ID; its provenance records a null ID and `declared_currency_cash`.
+
 ## Explicit declarations
 
 All entry points require `declarations` and `max_non_cash_weight`. Declarations
@@ -60,7 +92,9 @@ basis and account totals must agree where supplied.
 `READY` contains `request`, with exactly `schema_version: "3.0"`, `accounts` and
 `max_non_cash_weight`. The actual existing `analyze_v3` function has accepted this
 request. The surrounding provenance records source account/lot identity,
-currencies, dates and exact totals; it is not passed into the strict request.
+currencies, dates, exact totals, normalized ticker, provider namespace and
+original provider security ID where available. It is not passed into the strict
+request. The `security_identity` envelope states the mapping scope and assumptions.
 Currency cash is represented as units at price one with nominal basis one and a
 generated cash-row label, not an invented custodian tax lot.
 
@@ -73,6 +107,13 @@ and direct acceptance by the existing PRL contract. No live provider payload,
 integration speed, buyer approval or production deployment is claimed. The
 example fixtures are in `tests/test_v23_adapter.py`; their internally consistent
 values are synthetic, not copied claims about an actual brokerage account.
+
+The identity regression uses two different provider IDs with the same symbol,
+each worth USD100 at a USD10 price, and a 60% non-cash cap. The previous projection
+merged them and modeled a USD80 sale; the distinct-symbol reference models no
+sale. Both provider entry points now hold that ambiguous snapshot before invoking
+the calculation. Separate tests preserve same-security aggregation across
+accounts, declared cash and the explicit-row canonical ticker assumption.
 
 ## Primary schemas reviewed December 11, 2026 (Eastern)
 

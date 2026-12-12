@@ -13,18 +13,33 @@
         "acquired_at": "2025-01-15T00:00:00Z",
         "cost_basis_total_exact": "12",
         "currency": "USD",
+        "identity_basis": "provider_snapshot_identifier",
         "lot_id": "LOT-1",
-        "market_value_exact": "15"
+        "market_value_exact": "15",
+        "normalized_ticker": "ACME",
+        "provider_namespace": "plaid",
+        "provider_security_id": "SEC-1"
       },
       {
         "account_id": "11111111-1111-4111-8111-111111111111",
         "acquired_at": null,
         "cost_basis_total_exact": "10001/100",
         "currency": "USD",
+        "identity_basis": "declared_currency_cash",
         "lot_id": "CASH-1",
-        "market_value_exact": "10001/100"
+        "market_value_exact": "10001/100",
+        "normalized_ticker": "USD",
+        "provider_namespace": "plaid",
+        "provider_security_id": "SEC-CASH"
       }
     ],
+    "security_identity": {
+      "assumption": "Each normalized non-cash ticker denotes one security across all supplied accounts; explicit rows require caller-resolved canonical tickers.",
+      "cross_provider_identity_resolution": false,
+      "mode": "within_provider_snapshot",
+      "provider_namespace": "plaid",
+      "ticker_normalization": "strip().upper()"
+    },
     "valuation_currency": "USD"
   },
   "request": {
