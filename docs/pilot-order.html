@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Prepare a local, unsigned proposal for a Portfolio Risk Labs component evaluation. No payment or acceptance is submitted.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PRL — Proposed pilot scope</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pilot-order.css">
+  <script src="pilot-order.js" defer></script>
+</head>
+<body class="pilot-page">
+  <a class="skip" href="#pilot-sheet">Skip to the pilot proposal</a>
+  <header class="topbar"><a class="brand" href="./">Portfolio Risk Labs</a><nav aria-label="Main"><a href="integrations.html">Integration kit</a><a href="commercial-options.html">Options</a></nav><a class="contact" href="mailto:hello@portfoliorisklabs.com">Discuss the scope ↗</a></header>
+  <main>
+    <section class="hero"><p class="eyebrow">ONE COMPONENT / ONE APPLICATION / ONE ACCEPTANCE CASE</p><h1>Start with a test<br><span>you can agree on.</span></h1><p class="intro">Prepare a proposed 30-day evaluation for $2,500. Edit the scope below, then download or print your draft for discussion with Dan Bilsker, founder of Portfolio Risk Labs.</p></section>
+    <section class="card pilot-sheet" id="pilot-sheet" aria-labelledby="sheet-title">
+      <div class="section-heading"><div><p class="eyebrow">UNSIGNED PROPOSAL · NO ORDER PLACED</p><h2 id="sheet-title">Portfolio Risk Labs pilot scope</h2></div><span class="pill">$2,500 proposed total</span></div>
+      <div class="pilot-fields">
+        <label>Buyer organization<input id="buyer-organization" maxlength="160" autocomplete="off" placeholder="Organization name for the draft"></label>
+        <label>Application or project<input id="project-name" maxlength="160" autocomplete="off" placeholder="One application"></label>
+        <label>Component<select id="pilot-component"><option value="risk">Risk 0.4.0</option><option value="evidence">Evidence 0.2.0</option><option value="treasury">Treasury concentration 0.1.0</option></select></label>
+        <label>Proposed start date<input id="start-date" type="date" autocomplete="off"></label>
+      </div>
+      <label class="acceptance-label">Acceptance case<textarea id="acceptance-case" maxlength="1800" spellcheck="true" placeholder="Describe one synthetic or anonymized input and the exact expected result. Do not enter client records or personal data."></textarea><span class="print-only" id="printed-acceptance" aria-hidden="true"></span></label>
+      <table class="pilot-terms"><caption class="sr-only">Proposed pilot terms</caption><tbody>
+        <tr><th scope="row">Scope</th><td>One component in one application; up to 10 synthetic or anonymized cases and four support hours. Thirty days from a mutually agreed start, subject to written scope and capacity.</td></tr>
+        <tr><th scope="row">Deliverables</th><td>Agreed evaluation inputs, component outputs, comparison with the written acceptance criteria, and an integration findings note. Production deployment and redistribution rights require separate terms.</td></tr>
+        <tr><th scope="row">Proposed payment</th><td>$1,250 at agreed kickoff and $1,250 on acceptance under the written agreement. No invoice, payment link or charge is created by this page.</td></tr>
+        <tr><th scope="row">Possible next step</th><td>A separately agreed $24,000/year OEM license or $45,000 nonexclusive source license may credit eligible paid pilot fees, up to $2,500. Price, rights, credit and any acceptance period require separate written agreement.</td></tr>
+        <tr><th scope="row">Before agreement</th><td>Confirm PRL's legal contracting provider, both authorized signers, final scope, acceptance procedure and verified payment instructions. The trading name does not identify a formed legal entity.</td></tr>
+      </tbody></table>
+      <p class="pilot-boundary">This unsigned proposal does not create a contract, license, invoice or payment obligation. Filling, printing or downloading it does not accept terms or reserve delivery capacity.</p>
+      <div class="signature-lines"><p>Provider legal name / authorized signer: ____________________</p><p>Buyer authorized signer / agreement date: ____________________</p></div>
+      <div class="input-actions no-print"><button class="primary" id="download-pilot" type="button">Download draft</button><button class="text-button" id="print-pilot" type="button">Print draft</button><button class="text-button" id="reset-pilot" type="button">Clear entries</button></div>
+      <p class="status no-print" id="pilot-status" role="status" aria-live="polite">This page does not submit or save your entries. Download a draft to keep your work.</p>
+    </section>
+    <p class="pilot-privacy no-print">This page uses no analytics cookies, tracking pixels, form endpoint or persistent browser storage. GitHub may log ordinary page requests. Downloading a draft saves it on your device; printing uses your chosen printer. Use organization and project labels only, with synthetic examples.</p>
+  </main>
+  <footer><span>Dan Bilsker · Founder, Portfolio Risk Labs</span><a href="mailto:hello@portfoliorisklabs.com">hello@portfoliorisklabs.com</a><a href="integrations.html">Inspect the components</a></footer>
+</body>
+</html>

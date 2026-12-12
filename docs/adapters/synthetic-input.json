@@ -1,0 +1,85 @@
+{
+  "declarations": {
+    "account_totals": {
+      "11111111-1111-4111-8111-111111111111": "115.01"
+    },
+    "accounts": {
+      "11111111-1111-4111-8111-111111111111": "taxable"
+    },
+    "as_of": "2026-12-11",
+    "asset_classes": {
+      "22222222-2222-4222-8222-222222222222": "equity",
+      "SEC-1": "equity",
+      "SEC-CASH": "cash"
+    },
+    "complete": true,
+    "holding_periods": {
+      "11111111-1111-4111-8111-111111111111": {
+        "LOT-1": "long_term"
+      }
+    },
+    "valuation_currency": "USD"
+  },
+  "max_non_cash_weight": "0.1",
+  "payload": {
+    "accounts": [
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "balances": {
+          "current": 115.01,
+          "iso_currency_code": "USD"
+        },
+        "subtype": "brokerage",
+        "type": "investment"
+      }
+    ],
+    "holdings": [
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "cost_basis": 12,
+        "institution_price": 10,
+        "institution_value": 15,
+        "iso_currency_code": "USD",
+        "quantity": 1.5,
+        "security_id": "SEC-1",
+        "tax_lots": [
+          {
+            "cost_basis": 12,
+            "current_value": 15,
+            "institution_lot_id": "LOT-1",
+            "original_purchase_datetime": "2025-01-15T00:00:00Z",
+            "position_type": "LONG",
+            "purchase_price": 8,
+            "quantity": 1.5
+          }
+        ]
+      },
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "cost_basis": 100.01,
+        "institution_price": 1,
+        "institution_value": 100.01,
+        "iso_currency_code": "USD",
+        "quantity": 100.01,
+        "security_id": "SEC-CASH",
+        "tax_lots": []
+      }
+    ],
+    "securities": [
+      {
+        "iso_currency_code": "USD",
+        "security_id": "SEC-1",
+        "ticker_symbol": "ACME",
+        "type": "equity"
+      },
+      {
+        "is_cash_equivalent": true,
+        "iso_currency_code": "USD",
+        "security_id": "SEC-CASH",
+        "ticker_symbol": "USD",
+        "type": "cash"
+      }
+    ]
+  },
+  "source": "synthetic documented-shape fixture"
+}

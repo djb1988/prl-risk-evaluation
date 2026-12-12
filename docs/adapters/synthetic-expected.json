@@ -1,0 +1,65 @@
+{
+  "included_in_existing_released_wheel": false,
+  "live_provider_integration_verified": false,
+  "provenance": {
+    "account_totals_exact": {
+      "11111111-1111-4111-8111-111111111111": "11501/100"
+    },
+    "as_of": "2026-12-11",
+    "classifications": "explicit caller declarations",
+    "lots": [
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "acquired_at": "2025-01-15T00:00:00Z",
+        "cost_basis_total_exact": "12",
+        "currency": "USD",
+        "lot_id": "LOT-1",
+        "market_value_exact": "15"
+      },
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "acquired_at": null,
+        "cost_basis_total_exact": "10001/100",
+        "currency": "USD",
+        "lot_id": "CASH-1",
+        "market_value_exact": "10001/100"
+      }
+    ],
+    "valuation_currency": "USD"
+  },
+  "request": {
+    "accounts": [
+      {
+        "account_id": "11111111-1111-4111-8111-111111111111",
+        "category": "taxable",
+        "lots": [
+          {
+            "asset_class": "equity",
+            "cost_basis_per_share": "8",
+            "holding_period": "long_term",
+            "lot_id": "LOT-1",
+            "price": "10",
+            "shares": "1.5",
+            "ticker": "ACME"
+          },
+          {
+            "asset_class": "cash",
+            "cost_basis_per_share": "1",
+            "holding_period": "not_applicable",
+            "lot_id": "CASH-1",
+            "price": "1",
+            "shares": "100.01",
+            "ticker": "USD"
+          }
+        ]
+      }
+    ],
+    "max_non_cash_weight": "0.1",
+    "schema_version": "3.0"
+  },
+  "required_missing_fields": [],
+  "scope": "Exact snapshot normalization tested with documented-shape synthetic fixtures; no provider connection, FX, date-to-tax-period inference, tax advice or freshness guarantee.",
+  "source_adapter": "plaid_investments_holdings_get",
+  "status": "READY",
+  "validated_contract": "3.0"
+}

@@ -1,0 +1,11 @@
+{
+  "included_in_existing_released_wheel": false,
+  "live_provider_integration_verified": false,
+  "reason": "MISSING_OR_UNSUPPORTED_FIELD",
+  "request": null,
+  "required_missing_fields": [
+    "holdings[0].tax_lots[0].cost_basis"
+  ],
+  "source_adapter": "plaid_investments_holdings_get",
+  "status": "HOLD"
+}
