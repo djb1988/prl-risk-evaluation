@@ -28,6 +28,16 @@
         <article class="card"><p class="eyebrow">EVIDENCE 0.2.0 / BATCH SCHEMA 2.0</p><h3>Retain an anchor. Verify a record.</h3><p>Create deterministic audit bundles and inclusion proofs for individual records. Verify them against a trusted bundle fingerprint retained separately.</p><p class="small muted">A fingerprint proves integrity relative to that anchor. It does not authenticate an author, a timestamp or the truth of a financial assertion.</p><a class="text-link" href="downloads/prl_fiduciary_evidence-0.2.0-py3-none-any.whl" download>Download evidence 0.2.0 ↗</a><p><a href="sdk/fixtures/batch_request.json">Input fixture</a> · <a href="sdk/fixtures/batch_bundle.json">Bundle</a> · <a href="evidence/prl_fiduciary_evidence-0.2.0.json">Acceptance evidence</a></p></article>
       </div>
     </section>
+    <section class="bottom-section" id="acceptance" aria-labelledby="acceptance-title">
+      <div class="card">
+        <p class="eyebrow">OFFLINE ACCEPTANCE TEST</p>
+        <h2 id="acceptance-title">Where does the cash go after a simulated sale?</h2>
+        <p>Two $100 positions exceed a 40% cap. A $40 sale brings both within the cap and raises Bank A’s share of a separate cash account group from 50% to 58.33%. The test flags the 55% bank limit and checks that a one-byte policy change fails against the original receipt fingerprint.</p>
+        <p>Save the <a href="acceptance_demo.py" download>Python acceptance script</a> and the <a href="downloads/prl_risk_component-0.4.0-py3-none-any.whl" download>Risk Component 0.4.0</a>, <a href="downloads/prl_fiduciary_evidence-0.2.0-py3-none-any.whl" download>Fiduciary Evidence 0.2.0</a> and <a href="downloads/prl_treasury_concentration-0.1.0-py3-none-any.whl" download>Treasury Concentration 0.1.0</a> wheels in one folder. Run <code>python -I acceptance_demo.py</code> there with Python 3.12. No installation or customer data required.</p>
+        <p class="method-note">A passing result verifies this synthetic case. A separately kept original fingerprint is necessary to detect a rebuilt record. The test cannot establish whether the original claims were true.</p>
+        <a class="text-link" href="pilot-order-form.html">Define a pilot acceptance case</a>
+      </div>
+    </section>
     <section id="examples" class="bottom-section" aria-labelledby="examples-title">
       <div class="section-heading"><div><p class="eyebrow">02 / REPRODUCE THE BOUNDARY</p><h2 id="examples-title">Six examples with recorded execution.</h2></div><a class="text-link" href="sdk/README.md">Open the complete integration guide ↗</a></div>
       <div class="evidence-grid">
